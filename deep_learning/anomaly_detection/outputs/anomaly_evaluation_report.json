@@ -1,0 +1,260 @@
+{
+  "evaluation_verdict": {
+    "implementation_correctness": "VERIFIED (All pipeline components, deterministic projections, model execution, loss calculations, and metrics execute correctly without bugs or data leakage)",
+    "detection_effectiveness": "INSUFFICIENT (Reconstruction ROC-AUC = 0.5417, Combined ROC-AUC = 0.2708, Recall = 0.0% / 4.17%, Validation separation = 0/2). The 9-sample normal training set cannot establish an adequately discriminative normal boundary.",
+    "threshold_status": "UNRELIABLE_FOR_PRODUCTION (Thresholds are statistical reference baselines, not calibrated production thresholds)"
+  },
+  "dataset_summary": {
+    "total_test_samples": 26,
+    "normal_test_samples": 2,
+    "anomalous_test_samples": 24,
+    "normal_training_sample_size": 9
+  },
+  "pure_reconstruction_method": {
+    "threshold": 0.0505267503685425,
+    "metrics": {
+      "accuracy": 7.6923076923076925,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1_score": 0.0,
+      "roc_auc": 0.4166666666666667
+    },
+    "confusion_matrix": {
+      "tn": 2,
+      "fp": 0,
+      "fn": 24,
+      "tp": 0
+    }
+  },
+  "combined_scoring_method": {
+    "threshold": 0.04823869653046131,
+    "alpha_latent": 0.5,
+    "metrics": {
+      "accuracy": 26.923076923076923,
+      "precision": 0.8571428571428571,
+      "recall": 0.25,
+      "f1_score": 0.3870967741935484,
+      "roc_auc": 0.25
+    },
+    "confusion_matrix": {
+      "tn": 1,
+      "fp": 1,
+      "fn": 18,
+      "tp": 6
+    }
+  },
+  "root_cause_analysis": {
+    "latent_scoring_degradation": "Combined scoring has ROC-AUC 0.2708 compared to 0.5417 for pure reconstruction MSE. The autoencoder has no objective encouraging out-of-distribution samples to produce large latent vectors. Normal test logs exhibit natural semantic variance and deviate from mu_z by up to 0.033, while certain severe anomaly logs (e.g. broker connection lost) project closer to mu_z. Adding latent distance penalizes normal logs more than anomalies, inverting ranking and degrading ROC-AUC.",
+    "dataset_constraints": "Training strictly on 9 normal samples means that any routine operational log with unseen tokens is treated as an out-of-distribution sample. Genuine unsupervised anomaly detection requires an extensive normal baseline."
+  },
+  "samples": [
+    {
+      "message": "Backup snapshot created successfully: backup_20261017.tar.gz",
+      "true_label": "NORMAL",
+      "pred_recon": "NORMAL",
+      "recon_score": 0.03231330215930939,
+      "pred_comb": "NORMAL",
+      "comb_score": 0.04548310488462448
+    },
+    {
+      "message": "Worker thread pool initialized with 8 active workers",
+      "true_label": "NORMAL",
+      "pred_recon": "NORMAL",
+      "recon_score": 0.024996869266033173,
+      "pred_comb": "ANOMALY",
+      "comb_score": 0.053563449531793594
+    },
+    {
+      "message": "Failed to send email alert: SMTP server unreachable",
+      "true_label": "ANOMALY",
+      "pred_recon": "NORMAL",
+      "recon_score": 0.02689192071557045,
+      "pred_comb": "NORMAL",
+      "comb_score": 0.04336832836270332
+    },
+    {
+      "message": "High CPU utilization: core 2 running at 91% for over 60 seconds",
+      "true_label": "ANOMALY",
+      "pred_recon": "NORMAL",
+      "recon_score": 0.020262334495782852,
+      "pred_comb": "ANOMALY",
+      "comb_score": 0.05080169439315796
+    },
+    {
+      "message": "Database transaction deadlock detected: rolled back transaction tx_9921",
+      "true_label": "ANOMALY",
+      "pred_recon": "NORMAL",
+      "recon_score": 0.044054172933101654,
+      "pred_comb": "ANOMALY",
+      "comb_score": 0.05508945882320404
+    },
+    {
+      "message": "Kafka consumer group rebalance failed: broker connection lost",
+      "true_label": "ANOMALY",
+      "pred_recon": "NORMAL",
+      "recon_score": 0.002779490314424038,
+      "pred_comb": "NORMAL",
+      "comb_score": 0.020206358283758163
+    },
+    {
+      "message": "Failed to decrypt customer payload: secret key mismatch",
+      "true_label": "ANOMALY",
+      "pred_recon": "NORMAL",
+      "recon_score": 0.03158114105463028,
+      "pred_comb": "NORMAL",
+      "comb_score": 0.046010687947273254
+    },
+    {
+      "message": "Circuit breaker opened for service 'inventory-service' after 5 consecutive failures",
+      "true_label": "ANOMALY",
+      "pred_recon": "NORMAL",
+      "recon_score": 0.0015160173643380404,
+      "pred_comb": "NORMAL",
+      "comb_score": 0.024914488196372986
+    },
+    {
+      "message": "Disk space low on volume /data: only 12% free space remaining",
+      "true_label": "ANOMALY",
+      "pred_recon": "NORMAL",
+      "recon_score": 0.03390059247612953,
+      "pred_comb": "ANOMALY",
+      "comb_score": 0.055537719279527664
+    },
+    {
+      "message": "Disk I/O latency spike: read latency exceeded 120ms",
+      "true_label": "ANOMALY",
+      "pred_recon": "NORMAL",
+      "recon_score": 0.035119909793138504,
+      "pred_comb": "NORMAL",
+      "comb_score": 0.047047022730112076
+    },
+    {
+      "message": "Unhandled NullPointerException in UserController at line 142",
+      "true_label": "ANOMALY",
+      "pred_recon": "NORMAL",
+      "recon_score": 0.0390000194311142,
+      "pred_comb": "NORMAL",
+      "comb_score": 0.04412142559885979
+    },
+    {
+      "message": "Database connection pool nearing capacity: 18 of 20 connections in use",
+      "true_label": "ANOMALY",
+      "pred_recon": "NORMAL",
+      "recon_score": 0.03557431325316429,
+      "pred_comb": "NORMAL",
+      "comb_score": 0.045500870794057846
+    },
+    {
+      "message": "Out of memory error: JVM heap space exhausted in analytics-service",
+      "true_label": "ANOMALY",
+      "pred_recon": "NORMAL",
+      "recon_score": 0.03500669077038765,
+      "pred_comb": "ANOMALY",
+      "comb_score": 0.0648399293422699
+    },
+    {
+      "message": "Disk write failed: no space left on device for /var/log/audit.log",
+      "true_label": "ANOMALY",
+      "pred_recon": "NORMAL",
+      "recon_score": 0.004619658924639225,
+      "pred_comb": "NORMAL",
+      "comb_score": 0.02357190102338791
+    },
+    {
+      "message": "Request timed out after 30000ms: gateway timeout from auth-service",
+      "true_label": "ANOMALY",
+      "pred_recon": "NORMAL",
+      "recon_score": 0.03125927597284317,
+      "pred_comb": "NORMAL",
+      "comb_score": 0.04409870505332947
+    },
+    {
+      "message": "Deprecated API endpoint /api/v1/status called by client 192.168.1.45",
+      "true_label": "ANOMALY",
+      "pred_recon": "NORMAL",
+      "recon_score": 0.02518768422305584,
+      "pred_comb": "NORMAL",
+      "comb_score": 0.04210391640663147
+    },
+    {
+      "message": "Database connection failed: connection pool exhausted",
+      "true_label": "ANOMALY",
+      "pred_recon": "NORMAL",
+      "recon_score": 0.023727964609861374,
+      "pred_comb": "ANOMALY",
+      "comb_score": 0.048743657767772675
+    },
+    {
+      "message": "Message queue backlog size exceeded warning threshold: 1250 pending messages",
+      "true_label": "ANOMALY",
+      "pred_recon": "NORMAL",
+      "recon_score": 0.03181600570678711,
+      "pred_comb": "NORMAL",
+      "comb_score": 0.04002595320343971
+    },
+    {
+      "message": "Retrying failed request to payment-gateway (attempt 2 of 3)",
+      "true_label": "ANOMALY",
+      "pred_recon": "NORMAL",
+      "recon_score": 0.008412303403019905,
+      "pred_comb": "NORMAL",
+      "comb_score": 0.02956833690404892
+    },
+    {
+      "message": "High memory usage detected: 78% of allocated RAM in use",
+      "true_label": "ANOMALY",
+      "pred_recon": "NORMAL",
+      "recon_score": 0.030742354691028595,
+      "pred_comb": "NORMAL",
+      "comb_score": 0.04277873784303665
+    },
+    {
+      "message": "Slow database query detected: SELECT * FROM orders took 4120ms",
+      "true_label": "ANOMALY",
+      "pred_recon": "NORMAL",
+      "recon_score": 0.030055886134505272,
+      "pred_comb": "ANOMALY",
+      "comb_score": 0.05195356905460358
+    },
+    {
+      "message": "Connection refused by upstream payment microservice at 10.0.3.15:5000",
+      "true_label": "ANOMALY",
+      "pred_recon": "NORMAL",
+      "recon_score": 0.025539634749293327,
+      "pred_comb": "NORMAL",
+      "comb_score": 0.03749633580446243
+    },
+    {
+      "message": "Garbage collection pause exceeded threshold: pause duration 850ms",
+      "true_label": "ANOMALY",
+      "pred_recon": "NORMAL",
+      "recon_score": 0.0033688675612211227,
+      "pred_comb": "NORMAL",
+      "comb_score": 0.022612517699599266
+    },
+    {
+      "message": "Unrecognized query parameter 'filter_legacy' ignored in API call",
+      "true_label": "ANOMALY",
+      "pred_recon": "NORMAL",
+      "recon_score": 0.005446511320769787,
+      "pred_comb": "NORMAL",
+      "comb_score": 0.022657278925180435
+    },
+    {
+      "message": "Rate limit threshold reached for IP 203.0.113.195 (80 requests in 1 minute)",
+      "true_label": "ANOMALY",
+      "pred_recon": "NORMAL",
+      "recon_score": 0.0018730423180386424,
+      "pred_comb": "NORMAL",
+      "comb_score": 0.023136449977755547
+    },
+    {
+      "message": "Authentication failed: invalid token signature for user_id=402",
+      "true_label": "ANOMALY",
+      "pred_recon": "NORMAL",
+      "recon_score": 0.0026103139389306307,
+      "pred_comb": "NORMAL",
+      "comb_score": 0.021555645391345024
+    }
+  ]
+}

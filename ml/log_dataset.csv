@@ -1,0 +1,40 @@
+message,label
+"AutoOps service initialized. Version: 1.0.0",INFO
+"Configuration loaded successfully from config/settings.json",INFO
+"Connection established with primary database cluster",INFO
+"User session started for user_id=1042",INFO
+"HTTP GET request to /api/v2/users returned status 200 OK",INFO
+"Scheduled health check passed for all microservices",INFO
+"Cache cleared: 142 items purged successfully",INFO
+"Routine data synchronization completed: 450 records updated",INFO
+"Payment transaction processed successfully for order_id=8921",INFO
+"Worker thread pool initialized with 8 active workers",INFO
+"Incoming webhook processed from stripe-service in 42ms",INFO
+"Backup snapshot created successfully: backup_20261017.tar.gz",INFO
+"User password reset email dispatched to client",INFO
+"High memory usage detected: 78% of allocated RAM in use",WARNING
+"Disk I/O latency spike: read latency exceeded 120ms",WARNING
+"Deprecated API endpoint /api/v1/status called by client 192.168.1.45",WARNING
+"High CPU utilization: core 2 running at 91% for over 60 seconds",WARNING
+"Database connection pool nearing capacity: 18 of 20 connections in use",WARNING
+"Rate limit threshold reached for IP 203.0.113.195 (80 requests in 1 minute)",WARNING
+"Slow database query detected: SELECT * FROM orders took 4120ms",WARNING
+"TLS certificate will expire in 14 days for domain api.autoops.internal",WARNING
+"Disk space low on volume /data: only 12% free space remaining",WARNING
+"Retrying failed request to payment-gateway (attempt 2 of 3)",WARNING
+"Message queue backlog size exceeded warning threshold: 1250 pending messages",WARNING
+"Garbage collection pause exceeded threshold: pause duration 850ms",WARNING
+"Unrecognized query parameter 'filter_legacy' ignored in API call",WARNING
+"Database connection failed: connection pool exhausted",ERROR
+"Request timed out after 30000ms: gateway timeout from auth-service",ERROR
+"Failed to send email alert: SMTP server unreachable",ERROR
+"Authentication failed: invalid token signature for user_id=402",ERROR
+"Out of memory error: JVM heap space exhausted in analytics-service",ERROR
+"Unhandled NullPointerException in UserController at line 142",ERROR
+"Failed to bind to port 8080: address already in use",ERROR
+"Connection refused by upstream payment microservice at 10.0.3.15:5000",ERROR
+"Disk write failed: no space left on device for /var/log/audit.log",ERROR
+"Database transaction deadlock detected: rolled back transaction tx_9921",ERROR
+"Circuit breaker opened for service 'inventory-service' after 5 consecutive failures",ERROR
+"Failed to decrypt customer payload: secret key mismatch",ERROR
+"Kafka consumer group rebalance failed: broker connection lost",ERROR

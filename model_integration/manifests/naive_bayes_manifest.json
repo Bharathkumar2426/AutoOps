@@ -1,0 +1,25 @@
+{
+  "model_name": "NaiveBayesLogClassifier",
+  "model_version": "1.0.0",
+  "task_type": "multiclass_classification",
+  "framework": "scikit-learn",
+  "architecture": "MultinomialNB",
+  "input_dim": 59,
+  "num_classes": 3,
+  "classes": [
+    "ERROR",
+    "INFO",
+    "WARNING"
+  ],
+  "preprocessing_type": "tfidf_vectorizer",
+  "created_date": "Phase 3",
+  "training_context": "Trained on authentic log_dataset.csv records",
+  "artifact_files": {
+    "model": "ml/models/log_classifier.joblib",
+    "vectorizer": "ml/models/tfidf_vectorizer.joblib"
+  },
+  "hyperparameters": {
+    "alpha": 1.0,
+    "fit_prior": true
+  }
+}

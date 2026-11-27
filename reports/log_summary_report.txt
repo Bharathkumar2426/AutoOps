@@ -1,0 +1,53 @@
+=================================================================
+          AUTOOPS AI - LOG ANALYSIS SUMMARY REPORT
+=================================================================
+Generated At      : 2026-11-27 12:30:03
+Source Log File   : D:\projects\AutoOps\logs\app.log
+=================================================================
+1. FILE METRICS
+-----------------------------------------------------------------
+  Total Lines Read        : 16
+  Successfully Parsed     : 15
+  Malformed / Skipped     : 1
+
+2. LOG LEVEL DISTRIBUTION
+-----------------------------------------------------------------
+  [ERROR   ] :    5 occurrences ( 33.3%)
+  [INFO    ] :    7 occurrences ( 46.7%)
+  [WARNING ] :    3 occurrences ( 20.0%)
+
+3. ERROR ANALYSIS & REPEATED PATTERNS
+-----------------------------------------------------------------
+  Total Unique Error Messages: 3
+
+  (1) Repeated 3x: Database connection failed: connection pool exhausted
+  (2) Repeated 1x: Request timed out after 30000ms: gateway timeout from auth-service
+  (3) Repeated 1x: Failed to send email alert: SMTP server unreachable
+
+4. TIMEOUT EVENTS HIGHLIGHT
+-----------------------------------------------------------------
+  Detected 1 timeout related event(s):
+    - [2026-10-16 08:10:45] Request timed out after 30000ms: gateway timeout from auth-service
+
+5. MALFORMED LINES INSPECTION
+-----------------------------------------------------------------
+  1 lines did not match the expected '[LEVEL]' format.
+  Sample non-conforming lines:
+    Line 13: "THIS IS A MALFORMED LOG LINE WITHOUT TIMESTAMP OR LOG LEVEL"
+
+6. MACHINE LEARNING LOG CLASSIFICATION (AUTOOPS AI)
+-----------------------------------------------------------------
+  Status                  : ML Classification Active
+  Total Messages Scored   : 15
+  Discrepancies Detected  : 0
+
+  ML Predicted Distribution:
+    [ERROR   ] :    5 occurrences ( 33.3%)
+    [INFO    ] :    7 occurrences ( 46.7%)
+    [WARNING ] :    3 occurrences ( 20.0%)
+
+  No discrepancies: ML predictions aligned 100% with original levels.
+
+=================================================================
+              END OF AUTOOPS ANALYSIS REPORT
+=================================================================

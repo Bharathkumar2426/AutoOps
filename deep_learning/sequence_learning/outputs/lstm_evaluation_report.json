@@ -1,0 +1,118 @@
+{
+  "model_type": "LogClassifierLSTM",
+  "num_test_samples": 8,
+  "metrics": {
+    "accuracy": 37.5,
+    "weighted_precision": 0.5,
+    "weighted_recall": 0.375,
+    "weighted_f1": 0.35416666666666663
+  },
+  "confusion_matrix": [
+    [
+      1,
+      2,
+      0
+    ],
+    [
+      0,
+      2,
+      1
+    ],
+    [
+      0,
+      2,
+      0
+    ]
+  ],
+  "sample_predictions": [
+    {
+      "message": "Routine data synchronization completed: 450 records updated",
+      "true_label": "INFO",
+      "pred_label": "WARNING",
+      "is_correct": false,
+      "probabilities": {
+        "INFO": 0.3146267533302307,
+        "WARNING": 0.3719615340232849,
+        "ERROR": 0.3134117126464844
+      }
+    },
+    {
+      "message": "Garbage collection pause exceeded threshold: pause duration 850ms",
+      "true_label": "WARNING",
+      "pred_label": "WARNING",
+      "is_correct": true,
+      "probabilities": {
+        "INFO": 0.3145450949668884,
+        "WARNING": 0.3745836913585663,
+        "ERROR": 0.3108712136745453
+      }
+    },
+    {
+      "message": "Kafka consumer group rebalance failed: broker connection lost",
+      "true_label": "ERROR",
+      "pred_label": "WARNING",
+      "is_correct": false,
+      "probabilities": {
+        "INFO": 0.28311100602149963,
+        "WARNING": 0.3632662296295166,
+        "ERROR": 0.3536227345466614
+      }
+    },
+    {
+      "message": "User password reset email dispatched to client",
+      "true_label": "INFO",
+      "pred_label": "INFO",
+      "is_correct": true,
+      "probabilities": {
+        "INFO": 0.3448319435119629,
+        "WARNING": 0.3358633816242218,
+        "ERROR": 0.3193046748638153
+      }
+    },
+    {
+      "message": "Circuit breaker opened for service 'inventory-service' after 5 consecutive failures",
+      "true_label": "ERROR",
+      "pred_label": "WARNING",
+      "is_correct": false,
+      "probabilities": {
+        "INFO": 0.3129153847694397,
+        "WARNING": 0.3709419071674347,
+        "ERROR": 0.316142737865448
+      }
+    },
+    {
+      "message": "Rate limit threshold reached for IP 203.0.113.195 (80 requests in 1 minute)",
+      "true_label": "WARNING",
+      "pred_label": "WARNING",
+      "is_correct": true,
+      "probabilities": {
+        "INFO": 0.3108459413051605,
+        "WARNING": 0.3639088273048401,
+        "ERROR": 0.325245201587677
+      }
+    },
+    {
+      "message": "Connection established with primary database cluster",
+      "true_label": "INFO",
+      "pred_label": "WARNING",
+      "is_correct": false,
+      "probabilities": {
+        "INFO": 0.3206828832626343,
+        "WARNING": 0.3565542697906494,
+        "ERROR": 0.3227628171443939
+      }
+    },
+    {
+      "message": "Retrying failed request to payment-gateway (attempt 2 of 3)",
+      "true_label": "WARNING",
+      "pred_label": "ERROR",
+      "is_correct": false,
+      "probabilities": {
+        "INFO": 0.29327312111854553,
+        "WARNING": 0.34522977471351624,
+        "ERROR": 0.36149710416793823
+      }
+    }
+  ],
+  "note": "Confidence scores represent raw softmax probabilities and are uncalibrated."
+}

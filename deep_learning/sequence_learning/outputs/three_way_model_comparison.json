@@ -1,0 +1,56 @@
+[
+  {
+    "Metric": "Input Representation",
+    "Phase 3 ML (Naive Bayes)": "Bag-of-Words (TF-IDF)",
+    "Phase 4.4 DL (PyTorch MLP)": "Dense Vector (TF-IDF)",
+    "Phase 4.5 DL (PyTorch LSTM)": "Ordered Tokens (Integer Sequence)"
+  },
+  {
+    "Metric": "Word Order Preserved?",
+    "Phase 3 ML (Naive Bayes)": "No (Unordered)",
+    "Phase 4.4 DL (PyTorch MLP)": "No (Unordered)",
+    "Phase 4.5 DL (PyTorch LSTM)": "Yes (Temporal Sequence)"
+  },
+  {
+    "Metric": "Test Accuracy",
+    "Phase 3 ML (Naive Bayes)": "50.0%",
+    "Phase 4.4 DL (PyTorch MLP)": "37.5%",
+    "Phase 4.5 DL (PyTorch LSTM)": "37.5%"
+  },
+  {
+    "Metric": "Weighted Precision",
+    "Phase 3 ML (Naive Bayes)": "0.3500",
+    "Phase 4.4 DL (PyTorch MLP)": "0.3125",
+    "Phase 4.5 DL (PyTorch LSTM)": "0.5000"
+  },
+  {
+    "Metric": "Weighted Recall",
+    "Phase 3 ML (Naive Bayes)": "0.5000",
+    "Phase 4.4 DL (PyTorch MLP)": "0.3750",
+    "Phase 4.5 DL (PyTorch LSTM)": "0.3750"
+  },
+  {
+    "Metric": "Weighted F1-Score",
+    "Phase 3 ML (Naive Bayes)": "0.3929",
+    "Phase 4.4 DL (PyTorch MLP)": "0.3333",
+    "Phase 4.5 DL (PyTorch LSTM)": "0.3542"
+  },
+  {
+    "Metric": "Total Parameters",
+    "Phase 3 ML (Naive Bayes)": "489 probabilities",
+    "Phase 4.4 DL (PyTorch MLP)": "2,771 weights & biases",
+    "Phase 4.5 DL (PyTorch LSTM)": "10,891 weights & biases"
+  },
+  {
+    "Metric": "Model Checkpoint Size",
+    "Phase 3 ML (Naive Bayes)": "8,639 bytes",
+    "Phase 4.4 DL (PyTorch MLP)": "14,345 bytes",
+    "Phase 4.5 DL (PyTorch LSTM)": "46,829 bytes"
+  },
+  {
+    "Metric": "Inference Latency / Log",
+    "Phase 3 ML (Naive Bayes)": "0.067 ms",
+    "Phase 4.4 DL (PyTorch MLP)": "0.147 ms",
+    "Phase 4.5 DL (PyTorch LSTM)": "0.585 ms"
+  }
+]

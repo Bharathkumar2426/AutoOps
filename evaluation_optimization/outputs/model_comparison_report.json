@@ -1,0 +1,46 @@
+{
+  "benchmark_metadata": {
+    "dataset": "ml/log_dataset.csv (39 records)",
+    "classification_test_size": 8,
+    "anomaly_test_size": 26,
+    "execution_device": "CPU"
+  },
+  "classification_models": {
+    "multinomial_naive_bayes": {
+      "accuracy": 0.5,
+      "weighted_f1": 0.3928571428571429,
+      "macro_f1": 0.41269841269841273,
+      "latency_ms": 0.9435524000000441,
+      "parameters": 489,
+      "disk_size_bytes": null
+    },
+    "pytorch_mlp": {
+      "accuracy": 0.375,
+      "weighted_f1": 0.3333333333333333,
+      "macro_f1": 0.3333333333333333,
+      "latency_ms": 0.7381734000082361,
+      "parameters": 2771,
+      "disk_size_bytes": 14345
+    },
+    "pytorch_lstm": {
+      "accuracy": 0.375,
+      "weighted_f1": 0.35416666666666663,
+      "macro_f1": 0.3148148148148148,
+      "latency_ms": 3.363956400004099,
+      "parameters": 10891,
+      "disk_size_bytes": 46829
+    }
+  },
+  "anomaly_detection_model": {
+    "model_name": "LogAutoencoder",
+    "task_type": "Unsupervised Anomaly Detection",
+    "evaluation_note": "Evaluated separately on anomaly detection metrics; not ranked against classifiers.",
+    "threshold_recon": 0.0505267503685425,
+    "anomaly_recall": 0.0,
+    "anomaly_precision": 0.0,
+    "roc_auc": 0.4166666666666667,
+    "latency_ms": 1.1125043999927584,
+    "parameters": 1680,
+    "disk_size_bytes": 10621
+  }
+}

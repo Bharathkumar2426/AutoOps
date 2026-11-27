@@ -1,0 +1,25 @@
+{
+  "model_name": "LogClassifierMLP",
+  "model_version": "1.0.0",
+  "task_type": "multiclass_classification",
+  "framework": "pytorch",
+  "architecture": "Linear(59, 16) -> Tanh -> Dropout(0.2) -> Linear(16, 3)",
+  "input_dim": 59,
+  "num_classes": 3,
+  "classes": [
+    "INFO",
+    "WARNING",
+    "ERROR"
+  ],
+  "preprocessing_type": "LogTextPreprocessor (TF-IDF FloatTensor)",
+  "created_date": "Phase 4.4",
+  "training_context": "25 training samples, early stopping on 6 validation samples",
+  "artifact_files": {
+    "model": "deep_learning/log_classification/outputs/log_classifier_pytorch.pt",
+    "preprocessor": "deep_learning/log_classification/outputs/text_preprocessor.joblib"
+  },
+  "hyperparameters": {
+    "hidden_dim": 16,
+    "dropout_p": 0.2
+  }
+}

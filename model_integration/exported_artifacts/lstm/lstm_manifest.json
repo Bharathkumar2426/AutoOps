@@ -1,0 +1,27 @@
+{
+  "model_name": "LogClassifierLSTM",
+  "model_version": "1.0.0",
+  "task_type": "multiclass_classification",
+  "framework": "pytorch",
+  "architecture": "Embedding(164, 32) -> LSTM(32, 24) -> Dropout(0.3) -> Linear(24, 3)",
+  "input_dim": 12,
+  "num_classes": 3,
+  "classes": [
+    "INFO",
+    "WARNING",
+    "ERROR"
+  ],
+  "preprocessing_type": "TokenSequence (LogTokenizer + Vocabulary + Pad/Truncate)",
+  "created_date": "Phase 4.5",
+  "training_context": "25 training samples, early stopping on 6 validation samples",
+  "artifact_files": {
+    "model": "deep_learning/sequence_learning/outputs/lstm_log_classifier.pt",
+    "vocab": "deep_learning/sequence_learning/outputs/log_vocab.json"
+  },
+  "hyperparameters": {
+    "embedding_dim": 32,
+    "hidden_dim": 24,
+    "max_len": 12,
+    "dropout_p": 0.3
+  }
+}

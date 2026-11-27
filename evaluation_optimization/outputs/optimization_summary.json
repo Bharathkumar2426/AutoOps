@@ -1,0 +1,54 @@
+{
+  "optimizers_evaluated": [
+    "SGD (lr=0.05)",
+    "Adam (lr=0.01)",
+    "AdamW (lr=0.01, wd=1e-3)"
+  ],
+  "batch_sizes_evaluated": [
+    2,
+    4,
+    8,
+    16
+  ],
+  "dropout_regularization": {
+    "Dropout p=0.0": {
+      "train_loss": 0.003944308962672949,
+      "val_loss": 0.8384885787963867,
+      "val_acc": 84.44444444444444,
+      "generalization_gap": 0.8345442698337138
+    },
+    "Dropout p=0.2": {
+      "train_loss": 0.005323170684278011,
+      "val_loss": 0.7808363437652588,
+      "val_acc": 82.22222222222221,
+      "generalization_gap": 0.7755131730809808
+    },
+    "Dropout p=0.5": {
+      "train_loss": 0.01948314532637596,
+      "val_loss": 0.6498726010322571,
+      "val_acc": 84.44444444444444,
+      "generalization_gap": 0.6303894557058811
+    }
+  },
+  "hyperparameter_search_comparison": {
+    "grid_search": {
+      "total_trials": 27,
+      "best_val_loss": 0.4240741431713104,
+      "best_configuration": {
+        "lr": 0.002,
+        "hidden_dim": 32,
+        "weight_decay": 0.01
+      }
+    },
+    "random_search": {
+      "total_trials": 9,
+      "best_val_loss": 0.4836761951446533,
+      "best_configuration": {
+        "lr": 0.002,
+        "hidden_dim": 16,
+        "weight_decay": 0.0
+      },
+      "budget_percentage": 33.3
+    }
+  }
+}

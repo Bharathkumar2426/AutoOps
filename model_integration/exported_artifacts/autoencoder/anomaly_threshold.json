@@ -1,0 +1,61 @@
+{
+  "calibration_status": "FAILED_VALIDATION_SEPARATION",
+  "is_calibrated": false,
+  "validation_separation_passed": false,
+  "calibrated_threshold": 0.0505267503685425,
+  "threshold_recon": 0.0505267503685425,
+  "threshold_combined": 0.04823869653046131,
+  "method": "uncalibrated_statistical_baseline",
+  "k_factor": 2.0,
+  "alpha_latent": 0.5,
+  "validation_audit": {
+    "normal_val_samples": 2,
+    "normal_val_false_positives": 0,
+    "anom_val_samples": 2,
+    "anom_val_true_positives_recon": 0,
+    "anom_val_true_positives_comb": 1,
+    "explanation": "Validation separation failed because the 9 normal training samples do not establish an adequately distinct normal manifold. Anomalous logs exhibit reconstruction errors comparable to normal operational logs. This is documented honestly as an inherent dataset-size limitation."
+  },
+  "normal_latent_centroid": [
+    -0.06614140421152115,
+    0.04219872131943703,
+    -0.06138716638088226,
+    0.08709627389907837,
+    -0.19119882583618164,
+    -0.011939523741602898,
+    0.07931970804929733,
+    -0.25840988755226135
+  ],
+  "oof_baseline": {
+    "oof_errors": [
+      0.0018480084836483002,
+      0.03184567391872406,
+      0.03593963012099266,
+      0.012319251894950867,
+      0.03234320506453514,
+      0.035102732479572296,
+      0.0025682435370981693,
+      0.0092474315315485,
+      0.036840956658124924
+    ],
+    "oof_mean_mse": 0.0220061259654661,
+    "oof_std_mse": 0.0142603122015382,
+    "oof_max_mse": 0.036840956658124924
+  },
+  "val_normal_recon_scores": [
+    0.005049150437116623,
+    0.03715474158525467
+  ],
+  "val_normal_comb_scores": [
+    0.026844797655940056,
+    0.04110739752650261
+  ],
+  "val_anom_recon_scores": [
+    0.0018004889134317636,
+    0.02967052161693573
+  ],
+  "val_anom_comb_scores": [
+    0.023858344182372093,
+    0.0548434816300869
+  ]
+}
