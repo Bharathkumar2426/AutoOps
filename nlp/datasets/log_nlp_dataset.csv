@@ -1,0 +1,251 @@
+log_id,raw_message,category,severity,masked_message
+DAT_001,Database connection failed: connection pool exhausted (20/20 active),Database,ERROR,Database connection failed: connection pool exhausted (<NUM>/<NUM> active)
+DAT_002,Slow database query detected: SELECT * FROM orders WHERE user_id=1042 took 4120ms,Database,WARNING,Slow database query detected: SELECT * FROM orders WHERE user_id=<NUM> took <DURATION>
+DAT_003,Database transaction deadlock detected: rolled back transaction tx_9921 on thread 14,Database,ERROR,Database transaction deadlock detected: rolled back transaction tx_<NUM> on thread <NUM>
+DAT_004,Connection established with primary PostgreSQL cluster at 10.0.1.25:5432,Database,INFO,Connection established with primary PostgreSQL cluster at <IP>:<NUM>
+DAT_005,Database connection pool nearing capacity: 18 of 20 connections in use,Database,WARNING,Database connection pool nearing capacity: <NUM> of <NUM> connections in use
+DAT_006,PostgreSQL query timed out after 30000ms waiting for lock on table accounts,Database,ERROR,PostgreSQL query timed out after <DURATION> waiting for lock on table accounts
+DAT_007,Replication lag on database slave node 10.0.1.28 exceeded 5000ms threshold,Database,WARNING,Replication lag on database slave node <IP> exceeded <DURATION> threshold
+DAT_008,Database migration V14__create_billing_tables.sql applied successfully in 240ms,Database,INFO,Database migration <PATH> applied successfully in <DURATION>
+DAT_009,Database health check passed: latency 1.2ms to read replica,Database,INFO,Database health check passed: latency <DURATION> to read replica
+DAT_010,Failed to acquire table lock for schema alteration on orders_partition_2026,Database,ERROR,Failed to acquire table lock for schema alteration on orders_partition_<NUM>
+DAT_011,Database connection reset by peer at 192.168.1.100:3306 during query execution,Database,ERROR,Database connection reset by peer at <IP>:<NUM> during query execution
+DAT_012,MySQL read replica sync error: binary log offset mismatch at position 40912,Database,ERROR,MySQL read replica sync error: binary log offset mismatch at position <NUM>
+DAT_013,Redis cache connection closed unexpectedly for redis://10.2.0.15:6379,Database,ERROR,Redis cache connection closed unexpectedly for <PATH>
+DAT_014,Index optimization completed for table user_sessions: 14000 rows reindexed in 850ms,Database,INFO,Index optimization completed for table user_sessions: <NUM> rows reindexed in <DURATION>
+DAT_015,Database write buffer flush delayed by 320ms due to high I/O wait,Database,WARNING,Database write buffer flush delayed by <DURATION> due to high I/O wait
+DAT_016,Connection to database cluster timed out after 15000ms: host 172.16.0.4 unreachable,Database,ERROR,Connection to database cluster timed out after <DURATION>: host <IP> unreachable
+DAT_017,Database connection leased to worker thread 8 for transaction tx_105,Database,INFO,Database connection leased to worker thread <NUM> for transaction tx_<NUM>
+DAT_018,Database query execution plan warning: sequential scan on large table audit_logs (rows=250000),Database,WARNING,Database query execution plan warning: sequential scan on large table audit_logs (rows=<NUM>)
+DAT_019,PostgreSQL connection terminated by administrative command: idle transaction timeout,Database,WARNING,PostgreSQL connection terminated by administrative command: idle transaction timeout
+DAT_020,Database checkpoint completed in 1200ms: 450 pages written to disk,Database,INFO,Database checkpoint completed in <DURATION>: <NUM> pages written to disk
+DAT_021,Failed to begin database transaction: database is currently in read-only mode,Database,ERROR,Failed to begin database transaction: database is currently in read-only mode
+DAT_022,Database backup snapshot dumped to /var/backups/db_backup_20261127.sql in 45000ms,Database,INFO,Database backup snapshot dumped to <PATH> in <DURATION>
+DAT_023,Cassandra node 10.0.5.12 dropped 45 mutation messages due to queue overflow,Database,ERROR,Cassandra node <IP> dropped <NUM> mutation messages due to queue overflow
+DAT_024,Database connection idle timeout: closed inactive connection for user_id=981,Database,INFO,Database connection idle timeout: closed inactive connection for user_id=<NUM>
+DAT_025,Database foreign key violation: key (customer_id)=(5402) is not present in table customers,Database,ERROR,Database foreign key violation: key (customer_id)=(<NUM>) is not present in table customers
+DAT_026,MongoDB replica set primary stepped down: election in progress on 10.0.2.40:27017,Database,WARNING,MongoDB replica set primary stepped down: election in progress on <IP>:<NUM>
+DAT_027,Database schema validation succeeded for version 2.4.0,Database,INFO,Database schema validation succeeded for version <NUM>.<NUM>.<NUM>
+DAT_028,Database lock contention on row id=778: thread 3 waited 2100ms,Database,WARNING,Database lock contention on row id=<NUM>: thread <NUM> waited <DURATION>
+DAT_029,Corrupted database page detected in tablespace /var/lib/postgresql/data/base/16384,Database,ERROR,Corrupted database page detected in tablespace <PATH>
+DAT_030,Database prepared statement cache invalidated after DDL execution,Database,INFO,Database prepared statement cache invalidated after DDL execution
+DAT_031,Database query cancelled by user: query runtime exceeded 60000ms limit,Database,WARNING,Database query cancelled by user: query runtime exceeded <DURATION> limit
+DAT_032,High number of idle database connections: 35 connections idle for over 600s,Database,WARNING,High number of idle database connections: <NUM> connections idle for over <DURATION>
+DAT_033,Database transaction isolation error: serialization failure on concurrent update,Database,ERROR,Database transaction isolation error: serialization failure on concurrent update
+DAT_034,Database connection pool resized: maximum connections adjusted from 20 to 50,Database,INFO,Database connection pool resized: maximum connections adjusted from <NUM> to <NUM>
+DAT_035,Failed to execute bulk insert into table telemetry_events: batch size 5000 rejected,Database,ERROR,Failed to execute bulk insert into table telemetry_events: batch size <NUM> rejected
+DAT_036,Database connection pool acquired connection in 3ms,Database,INFO,Database connection pool acquired connection in <DURATION>
+DAT_037,Database connection timeout: could not establish connection to 192.168.1.50:5432 within 5000ms,Database,ERROR,Database connection timeout: could not establish connection to <IP>:<NUM> within <DURATION>
+DAT_038,Database temp file created on disk: query required 128MB temporary sort space,Database,WARNING,Database temp file created on disk: query required <NUM>MB temporary sort space
+DAT_039,PostgreSQL vacuum process completed on table orders in 3400ms,Database,INFO,PostgreSQL vacuum process completed on table orders in <DURATION>
+DAT_040,Database connection pool leak suspected: connection held by thread 12 for over 120s,Database,WARNING,Database connection pool leak suspected: connection held by thread <NUM> for over <DURATION>
+DAT_041,Database table analytics_events truncated by administrative maintenance job,Database,INFO,Database table analytics_events truncated by administrative maintenance job
+DAT_042,Failed to connect to MySQL database at db-master.internal:3306 - Unknown database error,Database,ERROR,Failed to connect to MySQL database at db-master.internal:<NUM> - Unknown database error
+DAT_043,Database write latency elevated: disk write acknowledged in 450ms,Database,WARNING,Database write latency elevated: disk write acknowledged in <DURATION>
+DAT_044,PostgreSQL autovacuum worker started for database template1,Database,INFO,PostgreSQL autovacuum worker started for database template1
+DAT_045,Database query execution succeeded: 142 records fetched in 18ms,Database,INFO,Database query execution succeeded: <NUM> records fetched in <DURATION>
+DAT_046,Database connection refused by host 10.0.1.99 on port 5432: server shutdown in progress,Database,ERROR,Database connection refused by host <IP> on port <NUM>: server shutdown in progress
+DAT_047,Database transaction tx_8819 committed successfully in 14ms,Database,INFO,Database transaction tx_<NUM> committed successfully in <DURATION>
+DAT_048,"Database query failed: syntax error at or near ""WHER"" at character 19",Database,ERROR,"Database query failed: syntax error at or near ""WHER"" at character <NUM>"
+DAT_049,Database connection keep-alive probe sent to cluster node 10.0.1.25,Database,INFO,Database connection keep-alive probe sent to cluster node <IP>
+DAT_050,Database transaction log disk usage warning: WAL partition at 88% capacity,Database,WARNING,Database transaction log disk usage warning: WAL partition at <NUM>% capacity
+NET_001,HTTP 502 Bad Gateway: upstream server 10.0.3.15:8080 failed to respond within 10000ms,Network,ERROR,HTTP <NUM> Bad Gateway: upstream server <IP>:<NUM> failed to respond within <DURATION>
+NET_002,DNS resolution failed for hostname auth-service.internal: NXDOMAIN returned by 1.1.1.1,Network,ERROR,DNS resolution failed for hostname auth-service.internal: NXDOMAIN returned by <IP>
+NET_003,Connection refused by remote host 10.0.3.15:5000 while establishing TCP stream,Network,ERROR,Connection refused by remote host <IP>:<NUM> while establishing TCP stream
+NET_004,Network latency spike detected: ping round-trip to gateway 192.168.1.1 reached 340ms,Network,WARNING,Network latency spike detected: ping round-trip to gateway <IP> reached <DURATION>
+NET_005,HTTP GET request to /api/v2/users returned status 200 OK in 42ms,Network,INFO,HTTP GET request to <PATH> returned status <NUM> OK in <DURATION>
+NET_006,TLS certificate will expire in 14 days for domain api.autoops.internal,Network,WARNING,TLS certificate will expire in <NUM> days for domain api.autoops.internal
+NET_007,TLS handshake failed with peer 172.16.4.12: unsupported protocol version SSLv3,Network,ERROR,TLS handshake failed with peer <IP>: unsupported protocol version SSLv3
+NET_008,TCP connection to upstream gateway timed out after 30000ms: no ACK received,Network,ERROR,TCP connection to upstream gateway timed out after <DURATION>: no ACK received
+NET_009,Incoming HTTP POST request to /api/v1/checkout processed in 185ms,Network,INFO,Incoming HTTP POST request to <PATH> processed in <DURATION>
+NET_010,Network interface eth0 dropped 142 packets due to ring buffer overrun,Network,WARNING,Network interface eth0 dropped <NUM> packets due to ring buffer overrun
+NET_011,Failed to resolve host payment-gateway.stripe.com: temporary DNS failure,Network,ERROR,Failed to resolve host payment-gateway.stripe.com: temporary DNS failure
+NET_012,Rate limit threshold reached for IP 203.0.113.195 (80 requests in 1 minute),Network,WARNING,Rate limit threshold reached for IP <IP> (<NUM> requests in <NUM> minute)
+NET_013,WebSocket connection established from client 192.168.1.55 on socket fd 42,Network,INFO,WebSocket connection established from client <IP> on socket fd <NUM>
+NET_014,WebSocket connection abruptly closed by remote peer 192.168.1.55 with code 1006,Network,WARNING,WebSocket connection abruptly closed by remote peer <IP> with code <NUM>
+NET_015,Network route table updated: default gateway set to 10.0.0.1 on dev eth0,Network,INFO,Network route table updated: default gateway set to <IP> on dev eth0
+NET_016,Failed to bind to port 8080: address already in use by process pid 4120,Network,ERROR,Failed to bind to port <NUM>: address already in use by process pid <NUM>
+NET_017,Outgoing HTTP request to https://webhook.site/api returned 504 Gateway Timeout,Network,ERROR,Outgoing HTTP request to <PATH> returned <NUM> Gateway Timeout
+NET_018,Network packet retransmission rate elevated: 12.4% on interface eth1,Network,WARNING,Network packet retransmission rate elevated: <NUM>.<NUM>% on interface eth1
+NET_019,Reverse proxy nginx reloaded configuration from /etc/nginx/nginx.conf,Network,INFO,Reverse proxy nginx reloaded configuration from <PATH>
+NET_020,Connection to notification service 10.0.2.88:9000 reset by peer during handshake,Network,ERROR,Connection to notification service <IP>:<NUM> reset by peer during handshake
+NET_021,"HTTP request payload exceeded maximum allowed size: received 15MB, limit is 10MB",Network,WARNING,"HTTP request payload exceeded maximum allowed size: received <NUM>MB, limit is <NUM>MB"
+NET_022,Health check ping to upstream node 10.0.3.16 returned 200 in 4ms,Network,INFO,Health check ping to upstream node <IP> returned <NUM> in <DURATION>
+NET_023,CORS policy violation: origin http://malicious.example.com blocked for /api/data,Network,WARNING,CORS policy violation: origin <PATH> blocked for <PATH>
+NET_024,BGP session state changed to DOWN for peer router 198.51.100.1,Network,ERROR,BGP session state changed to DOWN for peer router <IP>
+NET_025,Socket receive buffer exhausted: 512 messages dropped on port 4000,Network,ERROR,Socket receive buffer exhausted: <NUM> messages dropped on port <NUM>
+NET_026,Network bandwidth consumption warning: egress bandwidth reached 920Mbps,Network,WARNING,Network bandwidth consumption warning: egress bandwidth reached <NUM>Mbps
+NET_027,HTTP 404 Not Found for resource /api/v1/legacy/export from IP 192.168.1.89,Network,INFO,HTTP <NUM> Not Found for resource <PATH> from IP <IP>
+NET_028,SSL certificate renewed successfully for *.autoops.internal valid until 2027,Network,INFO,SSL certificate renewed successfully for *.autoops.internal valid until <NUM>
+NET_029,Proxy connection failed: unable to reach upstream microservice auth-service:8081,Network,ERROR,Proxy connection failed: unable to reach upstream microservice auth-service:<NUM>
+NET_030,Subnet broadcast storm detected on vlan 100: packet rate exceeded 10000pps,Network,WARNING,Subnet broadcast storm detected on vlan <NUM>: packet rate exceeded <NUM>pps
+NET_031,Network tunnel ipsec0 re-keyed successfully in 120ms,Network,INFO,Network tunnel ipsec0 re-keyed successfully in <DURATION>
+NET_032,TCP SYN flood warning detected on port 443 from source IP 198.51.100.45,Network,WARNING,TCP SYN flood warning detected on port <NUM> from source IP <IP>
+NET_033,DNS query timed out for internal service discovery service: consul.node:8500,Network,ERROR,DNS query timed out for internal service discovery service: consul.node:<NUM>
+NET_034,HTTP 301 redirect dispatched: resource moved permanently to https://api.autoops.internal,Network,INFO,HTTP <NUM> redirect dispatched: resource moved permanently to <PATH>
+NET_035,Network interface eth0 link state changed to DOWN,Network,ERROR,Network interface eth0 link state changed to DOWN
+NET_036,Network interface eth0 link state recovered: negotiated 10000Mbps full duplex,Network,INFO,Network interface eth0 link state recovered: negotiated <NUM>Mbps full duplex
+NET_037,Upstream keepalive connection timeout: closed idle connection to 10.0.3.18:80,Network,INFO,Upstream keepalive connection timeout: closed idle connection to <IP>:<NUM>
+NET_038,HTTP request header too large: received header block of 32KB on port 80,Network,WARNING,HTTP request header too large: received header block of <NUM>KB on port <NUM>
+NET_039,Connection terminated prematurely by client 192.168.1.202 before response sent,Network,WARNING,Connection terminated prematurely by client <IP> before response sent
+NET_040,Circuit breaker opened for network route /api/external/payments after 5 failures,Network,ERROR,Circuit breaker opened for network route <PATH> after <NUM> failures
+NET_041,Network load balancer dispatched request to backend node 10.0.3.12:8080,Network,INFO,Network load balancer dispatched request to backend node <IP>:<NUM>
+NET_042,IPv6 neighbor discovery failed for fe80::1ff:fe00:3a60 on eth0,Network,WARNING,IPv6 neighbor discovery failed for <IP> on eth0
+NET_043,HTTP 429 Too Many Requests returned to IP 203.0.113.88 on endpoint /api/login,Network,WARNING,HTTP <NUM> Too Many Requests returned to IP <IP> on endpoint <PATH>
+NET_044,Network socket closed cleanly for connection id=9021,Network,INFO,Network socket closed cleanly for connection id=<NUM>
+NET_045,Failed to establish gRPC channel to grpc://10.0.4.15:50051: deadline exceeded,Network,ERROR,Failed to establish gRPC channel to <PATH>:<NUM>: deadline exceeded
+NET_046,HTTP/2 multiplexing error: stream 15 reset by client with error code CANCEL,Network,WARNING,HTTP/<NUM> multiplexing error: stream <NUM> reset by client with error code CANCEL
+NET_047,Network routing metric updated for interface tun0: cost set to 20,Network,INFO,Network routing metric updated for interface tun0: cost set to <NUM>
+NET_048,Failed to ping gateway 10.0.0.1: 100% packet loss observed over 5000ms,Network,ERROR,Failed to ping gateway <IP>: <NUM>% packet loss observed over <DURATION>
+NET_049,HTTP request successfully routed through envoy proxy in 8ms,Network,INFO,HTTP request successfully routed through envoy proxy in <DURATION>
+NET_050,Connection refused on port 22: SSH daemon not running on host 10.0.2.14,Network,ERROR,Connection refused on port <NUM>: SSH daemon not running on host <IP>
+SEC_001,Authentication failed: invalid token signature for user_id=402 from IP 192.168.1.10,Security,ERROR,Authentication failed: invalid token signature for user_id=<NUM> from IP <IP>
+SEC_002,Failed to decrypt customer payload: secret key mismatch for key_id=sec_8841,Security,ERROR,Failed to decrypt customer payload: secret key mismatch for key_id=sec_<NUM>
+SEC_003,User password reset email dispatched to client user_id=1042,Security,INFO,User password reset email dispatched to client user_id=<NUM>
+SEC_004,JWT authorization token expired at 2026-11-27T10:00:00Z for user_id=891,Security,WARNING,JWT authorization token expired at <PATH> for user_id=<NUM>
+SEC_005,Security alert: brute force login attempts detected for account admin from 203.0.113.45,Security,ERROR,Security alert: brute force login attempts detected for account admin from <IP>
+SEC_006,API key authentication succeeded for client service billing-worker,Security,INFO,API key authentication succeeded for client service billing-worker
+SEC_007,Permission denied: user_id=302 attempted access to admin resource /api/admin/roles,Security,ERROR,Permission denied: user_id=<NUM> attempted access to admin resource <PATH>
+SEC_008,IP address 198.51.100.99 added to firewall blocklist after 10 failed auth attempts,Security,WARNING,IP address <IP> added to firewall blocklist after <NUM> failed auth attempts
+SEC_009,CSRF token validation failed for POST request to /api/settings/update,Security,ERROR,CSRF token validation failed for POST request to <PATH>
+SEC_010,User session revoked by administrator for user_id=4410,Security,INFO,User session revoked by administrator for user_id=<NUM>
+SEC_011,Security vulnerability scan completed: 0 critical vulnerabilities detected,Security,INFO,Security vulnerability scan completed: <NUM> critical vulnerabilities detected
+SEC_012,Unauthorized access attempt: missing Authorization header on protected route /api/v2/keys,Security,ERROR,Unauthorized access attempt: missing Authorization header on protected route <PATH>
+SEC_013,Multi-factor authentication challenge issued for user_id=5092,Security,INFO,Multi-factor authentication challenge issued for user_id=<NUM>
+SEC_014,Multi-factor authentication code incorrect: 3 attempts remaining for user_id=5092,Security,WARNING,Multi-factor authentication code incorrect: <NUM> attempts remaining for user_id=<NUM>
+SEC_015,Password policy check failed: submitted password does not meet complexity rules,Security,WARNING,Password policy check failed: submitted password does not meet complexity rules
+SEC_016,SSL cipher suite negotiation rejected weak cipher RC4-SHA from client 192.168.1.5,Security,ERROR,SSL cipher suite negotiation rejected weak cipher RC4-SHA from client <IP>
+SEC_017,Role-based access check passed: user_id=105 granted role ROLE_ANALYST,Security,INFO,Role-based access check passed: user_id=<NUM> granted role ROLE_ANALYST
+SEC_018,Security breach attempt detected: SQL injection pattern in query string from 198.51.100.12,Security,ERROR,Security breach attempt detected: SQL injection pattern in query string from <IP>
+SEC_019,API key revoked for client partner_api_key_8841 due to suspected leakage,Security,WARNING,API key revoked for client partner_api_key_<NUM> due to suspected leakage
+SEC_020,OAuth2 authorization code exchanged for access token by client_id=mobile_app,Security,INFO,OAuth2 authorization code exchanged for access token by client_id=mobile_app
+SEC_021,Cross-origin request blocked by security policy for domain http://untrusted.org,Security,WARNING,Cross-origin request blocked by security policy for domain <PATH>
+SEC_022,Security audit log written to secure vault at /var/log/audit/audit_sec.log,Security,INFO,Security audit log written to secure vault at <PATH>
+SEC_023,User account locked due to consecutive authentication failures: account=john.doe,Security,WARNING,User account locked due to consecutive authentication failures: account=john.doe
+SEC_024,Tampered payload detected: HMAC hash mismatch on incoming webhook from payment service,Security,ERROR,Tampered payload detected: HMAC hash mismatch on incoming webhook from payment service
+SEC_025,Security key rotation completed: generated new RSA 4096-bit key pair,Security,INFO,Security key rotation completed: generated new RSA <NUM>-bit key pair
+SEC_026,Unencrypted HTTP request rejected on secure port 443,Security,WARNING,Unencrypted HTTP request rejected on secure port <NUM>
+SEC_027,Privilege escalation attempt detected in container worker-app-04: process uid=0 denied,Security,ERROR,Privilege escalation attempt detected in container worker-app-<NUM>: process uid=<NUM> denied
+SEC_028,User password updated successfully for user_id=771,Security,INFO,User password updated successfully for user_id=<NUM>
+SEC_029,Expired session cookie purged for session_id=sess_99214a from IP 192.168.1.30,Security,INFO,Expired session cookie purged for session_id=sess_<NUM>a from IP <IP>
+SEC_030,Security group rule modified: opened port 22 to bastion IP 10.0.0.5,Security,INFO,Security group rule modified: opened port <NUM> to bastion IP <IP>
+SEC_031,Access token scope insufficient: requested scope write:billing but token holds read:billing,Security,WARNING,Access token scope insufficient: requested scope write:billing but token holds read:billing
+SEC_032,Security vulnerability alert: CVE-2026-1402 detected in dependency libssl3,Security,ERROR,Security vulnerability alert: CVE-<NUM>-<NUM> detected in dependency libssl3
+SEC_033,Suspicious user agent string flagged by WAF: sqlmap/1.5#dev detected,Security,WARNING,Suspicious user agent string flagged by WAF: sqlmap/<NUM>.<NUM>#dev detected
+SEC_034,Database credential accessed by service account svc-payment-processor,Security,INFO,Database credential accessed by service account svc-payment-processor
+SEC_035,Mutual TLS authentication failed: client certificate has expired on 10.0.3.50,Security,ERROR,Mutual TLS authentication failed: client certificate has expired on <IP>
+SEC_036,Single sign-on SAML response validated successfully for identity provider Okta,Security,INFO,Single sign-on SAML response validated successfully for identity provider Okta
+SEC_037,Failed login attempt for unknown username test_admin from IP 198.51.100.8,Security,WARNING,Failed login attempt for unknown username test_admin from IP <IP>
+SEC_038,Security compliance benchmark report generated: 98% controls passed,Security,INFO,Security compliance benchmark report generated: <NUM>% controls passed
+SEC_039,Path traversal attack blocked: request URI /../../etc/passwd rejected by reverse proxy,Security,ERROR,Path traversal attack blocked: request URI <PATH> rejected by reverse proxy
+SEC_040,User session timeout triggered after 1800s of inactivity for user_id=904,Security,INFO,User session timeout triggered after <DURATION> of inactivity for user_id=<NUM>
+SEC_041,Unauthorized access to internal endpoint /internal/metrics from external IP 203.0.113.12,Security,ERROR,Unauthorized access to internal endpoint <PATH> from external IP <IP>
+SEC_042,API rate limit exceeded: client billing-app throttled for 60s,Security,WARNING,API rate limit exceeded: client billing-app throttled for <DURATION>
+SEC_043,Security sandbox violation: worker attempted prohibited system call execve,Security,ERROR,Security sandbox violation: worker attempted prohibited system call execve
+SEC_044,Two-factor authentication enabled by user_id=1280,Security,INFO,Two-factor authentication enabled by user_id=<NUM>
+SEC_045,Invalid OAuth state parameter detected: potential CSRF attack on redirect,Security,ERROR,Invalid OAuth state parameter detected: potential CSRF attack on redirect
+SEC_046,Network ingress filter dropped 40 packets spoofing internal subnet 10.0.0.0/8,Security,WARNING,Network ingress filter dropped <NUM> packets spoofing internal subnet <IP>/<NUM>
+SEC_047,Cryptographic checksum verified for downloaded artifact: sha256 match,Security,INFO,Cryptographic checksum verified for downloaded artifact: sha256 match
+SEC_048,User authorization cached in memory for user_id=641 valid for 300s,Security,INFO,User authorization cached in memory for user_id=<NUM> valid for <DURATION>
+SEC_049,Security alert: sensitive file /etc/shadow read access attempted by non-root process,Security,ERROR,Security alert: sensitive file <PATH> read access attempted by non-root process
+SEC_050,API token successfully refreshed for user_id=3102 in 14ms,Security,INFO,API token successfully refreshed for user_id=<NUM> in <DURATION>
+RES_001,"Out of memory error: JVM heap space exhausted (allocated 4096MB, used 4094MB)",Resource,ERROR,"Out of memory error: JVM heap space exhausted (allocated <NUM>MB, used <NUM>MB)"
+RES_002,High memory usage detected: 78% of allocated RAM in use by process pid 8912,Resource,WARNING,High memory usage detected: <NUM>% of allocated RAM in use by process pid <NUM>
+RES_003,Disk space low on volume /data: only 12% free space remaining (15GB free),Resource,WARNING,Disk space low on volume <PATH>: only <NUM>% free space remaining (<NUM>GB free)
+RES_004,Disk write failed: no space left on device for /var/log/audit.log,Resource,ERROR,Disk write failed: no space left on device for <PATH>
+RES_005,High CPU utilization: core 2 running at 91% for over 60 seconds,Resource,WARNING,High CPU utilization: core <NUM> running at <NUM>% for over <DURATION>
+RES_006,Garbage collection pause exceeded threshold: pause duration 850ms on generational heap,Resource,WARNING,Garbage collection pause exceeded threshold: pause duration <DURATION> on generational heap
+RES_007,File descriptor leak warning: process pid 3410 holds 980 of 1024 allowed descriptors,Resource,WARNING,File descriptor leak warning: process pid <NUM> holds <NUM> of <NUM> allowed descriptors
+RES_008,Container cgroup killed by OOM killer: memory limit 2048MB exceeded by worker-14,Resource,ERROR,Container cgroup killed by OOM killer: memory limit <NUM>MB exceeded by worker-<NUM>
+RES_009,Disk I/O latency spike: read latency exceeded 120ms on volume /dev/nvme0n1,Resource,WARNING,Disk I/O latency spike: read latency exceeded <DURATION> on volume <PATH>
+RES_010,Thread starvation detected: worker thread pool exhausted with 64 threads waiting,Resource,ERROR,Thread starvation detected: worker thread pool exhausted with <NUM> threads waiting
+RES_011,CPU thermal throttling engaged: core temperature reached 92C on processor 0,Resource,WARNING,CPU thermal throttling engaged: core temperature reached <NUM>C on processor <NUM>
+RES_012,System swap space exhausted: 0 bytes free in swap partition /dev/sda3,Resource,ERROR,System swap space exhausted: <NUM> bytes free in swap partition <PATH>
+RES_013,Process priority reniced from 0 to 10 for background report generator pid 901,Resource,INFO,Process priority reniced from <NUM> to <NUM> for background report generator pid <NUM>
+RES_014,Worker thread pool initialized with 8 active workers and queue capacity 500,Resource,INFO,Worker thread pool initialized with <NUM> active workers and queue capacity <NUM>
+RES_015,Cache cleared: 142 items purged successfully reclaiming 240MB RAM,Resource,INFO,Cache cleared: <NUM> items purged successfully reclaiming <NUM>MB RAM
+RES_016,Disk read throughput dropped below minimum service level: 5MB/s on /dev/sda,Resource,WARNING,Disk read throughput dropped below minimum service level: <NUM>MB/s on <PATH>
+RES_017,Operating system fork failed: cannot allocate memory for new child process,Resource,ERROR,Operating system fork failed: cannot allocate memory for new child process
+RES_018,Memory pressure alleviated after running garbage collection: reclaimed 1200MB,Resource,INFO,Memory pressure alleviated after running garbage collection: reclaimed <NUM>MB
+RES_019,Too many open files error: system file table overflow in network daemon,Resource,ERROR,Too many open files error: system file table overflow in network daemon
+RES_020,System load average normal: 1-minute load is 0.42 on 8-core CPU,Resource,INFO,System load average normal: <NUM>-minute load is <NUM>.<NUM> on <NUM>-core CPU
+RES_021,Disk quota exceeded for user account deploy on mount point /home/deploy,Resource,ERROR,Disk quota exceeded for user account deploy on mount point <PATH>
+RES_022,Inode usage warning on volume /var: 95% of inodes consumed by temporary files,Resource,WARNING,Inode usage warning on volume <PATH>: <NUM>% of inodes consumed by temporary files
+RES_023,Kernel out-of-memory score for process pid 4102 adjusted to 500,Resource,INFO,Kernel out-of-memory score for process pid <NUM> adjusted to <NUM>
+RES_024,Asynchronous I/O submission failed: queue depth 256 reached maximum limit,Resource,ERROR,Asynchronous I/O submission failed: queue depth <NUM> reached maximum limit
+RES_025,Shared memory segment attached successfully: size 64MB at address 0x7fff0010,Resource,INFO,Shared memory segment attached successfully: size <NUM>MB at address <HEX>
+RES_026,Disk defragmentation completed on volume D:\data in 18000ms,Resource,INFO,Disk defragmentation completed on volume <PATH> in <DURATION>
+RES_027,Hardware interrupt storm detected on IRQ 16: 50000 interrupts per second,Resource,WARNING,Hardware interrupt storm detected on IRQ <NUM>: <NUM> interrupts per second
+RES_028,System RAM parity check completed without errors: 64GB ECC RAM verified,Resource,INFO,System RAM parity check completed without errors: <NUM>GB ECC RAM verified
+RES_029,Buffer pool hit ratio dropped to 68%: memory cache size insufficient for workload,Resource,WARNING,Buffer pool hit ratio dropped to <NUM>%: memory cache size insufficient for workload
+RES_030,Operating system semaphore array limit reached: semget failed with ENOSPC,Resource,ERROR,Operating system semaphore array limit reached: semget failed with ENOSPC
+RES_031,Core dump written to /var/crash/core.node.9812 after process crash in 450ms,Resource,INFO,Core dump written to <PATH> after process crash in <DURATION>
+RES_032,High context-switch rate detected: 45000 switches/sec on CPU core 3,Resource,WARNING,High context-switch rate detected: <NUM> switches/sec on CPU core <NUM>
+RES_033,Temporary scratch partition /tmp mounted on tmpfs with size 2048MB,Resource,INFO,Temporary scratch partition <PATH> mounted on tmpfs with size <NUM>MB
+RES_034,Process memory usage stabilized at 512MB after worker recycle,Resource,INFO,Process memory usage stabilized at <NUM>MB after worker recycle
+RES_035,Battery backup unit for RAID controller battery health status changed to WARNING,Resource,WARNING,Battery backup unit for RAID controller battery health status changed to WARNING
+RES_036,Page fault rate spike: 12000 major page faults/sec indicating thrashing,Resource,ERROR,Page fault rate spike: <NUM> major page faults/sec indicating thrashing
+RES_037,System temperature sensor reading normal: chassis ambient 24C,Resource,INFO,System temperature sensor reading normal: chassis ambient <NUM>C
+RES_038,Process execution pinned to CPU cores 0 and 1 via taskset mask 0x3,Resource,INFO,Process execution pinned to CPU cores <NUM> and <NUM> via taskset mask <HEX>
+RES_039,Network socket buffer memory exhausted: tcp_mem limit reached,Resource,ERROR,Network socket buffer memory exhausted: tcp_mem limit reached
+RES_040,Resource governor throttled CPU shares for container batch-job-44 to 20%,Resource,WARNING,Resource governor throttled CPU shares for container batch-job-<NUM> to <NUM>%
+RES_041,Zstandard compression freed 420MB disk space in /var/log/archive,Resource,INFO,Zstandard compression freed <NUM>MB disk space in <PATH>
+RES_042,Power supply unit PSU-2 lost redundancy: running on single power supply,Resource,ERROR,Power supply unit PSU-<NUM> lost redundancy: running on single power supply
+RES_043,Fan speed increased to 5200 RPM to manage elevated system temperature,Resource,INFO,Fan speed increased to <NUM> RPM to manage elevated system temperature
+RES_044,Storage controller RAID array rebuild progress: 45% completed in 120000ms,Resource,INFO,Storage controller RAID array rebuild progress: <NUM>% completed in <DURATION>
+RES_045,Memory allocation failure: malloc returned NULL for request size 104857600 bytes,Resource,ERROR,Memory allocation failure: malloc returned NULL for request size <NUM> bytes
+RES_046,Process heap fragmentation high: 42% of allocated heap memory cannot be coalesced,Resource,WARNING,Process heap fragmentation high: <NUM>% of allocated heap memory cannot be coalesced
+RES_047,Container volume mount succeeded for /mnt/shared_storage into /app/data,Resource,INFO,Container volume mount succeeded for <PATH> into <PATH>
+RES_048,Disk sector read error on /dev/sdb: uncorrectable error at LBA 4019280,Resource,ERROR,Disk sector read error on <PATH>: uncorrectable error at LBA <NUM>
+RES_049,Virtual memory commit limit reached: commit charge exceeds physical RAM and swap,Resource,ERROR,Virtual memory commit limit reached: commit charge exceeds physical RAM and swap
+RES_050,System clock synchronized via NTP server 192.168.1.1: offset is 0.4ms,Resource,INFO,System clock synchronized via NTP server <IP>: offset is <DURATION>
+APP_001,Unhandled NullPointerException in UserController at line 142 in auth-service,Application,ERROR,Unhandled NullPointerException in UserController at line <NUM> in auth-service
+APP_002,Configuration loaded successfully from config/settings.json in 14ms,Application,INFO,Configuration loaded successfully from <PATH> in <DURATION>
+APP_003,AutoOps service initialized. Version: 1.0.0 on environment production,Application,INFO,AutoOps service initialized. Version: <NUM>.<NUM>.<NUM> on environment production
+APP_004,Scheduled health check passed for all 12 registered microservices,Application,INFO,Scheduled health check passed for all <NUM> registered microservices
+APP_005,Routine data synchronization completed: 450 records updated in 120ms,Application,INFO,Routine data synchronization completed: <NUM> records updated in <DURATION>
+APP_006,Payment transaction processed successfully for order_id=8921 in 210ms,Application,INFO,Payment transaction processed successfully for order_id=<NUM> in <DURATION>
+APP_007,Incoming webhook processed from stripe-service in 42ms with status SUCCESS,Application,INFO,Incoming webhook processed from stripe-service in <DURATION> with status SUCCESS
+APP_008,Backup snapshot created successfully: backup_20261017.tar.gz in 1500ms,Application,INFO,Backup snapshot created successfully: backup_<NUM>.tar.gz in <DURATION>
+APP_009,Deprecated API endpoint /api/v1/status called by client 192.168.1.45,Application,WARNING,Deprecated API endpoint <PATH> called by client <IP>
+APP_010,Unrecognized query parameter filter_legacy ignored in API call to /api/items,Application,WARNING,Unrecognized query parameter filter_legacy ignored in API call to <PATH>
+APP_011,Retrying failed request to payment-gateway (attempt 2 of 3) in 500ms,Application,WARNING,Retrying failed request to payment-gateway (attempt <NUM> of <NUM>) in <DURATION>
+APP_012,Message queue backlog size exceeded warning threshold: 1250 pending messages,Application,WARNING,Message queue backlog size exceeded warning threshold: <NUM> pending messages
+APP_013,Circuit breaker opened for service inventory-service after 5 consecutive failures,Application,ERROR,Circuit breaker opened for service inventory-service after <NUM> consecutive failures
+APP_014,Failed to parse incoming JSON payload: unexpected token at position 45,Application,ERROR,Failed to parse incoming JSON payload: unexpected token at position <NUM>
+APP_015,Unhandled TypeError: cannot read properties of undefined (reading email),Application,ERROR,Unhandled TypeError: cannot read properties of undefined (reading email)
+APP_016,Kafka consumer group rebalance failed: broker connection lost on topic orders,Application,ERROR,Kafka consumer group rebalance failed: broker connection lost on topic orders
+APP_017,Failed to send email alert: SMTP server unreachable at smtp.sendgrid.net:587,Application,ERROR,Failed to send email alert: SMTP server unreachable at smtp.sendgrid.net:<NUM>
+APP_018,User session started for user_id=1042 on platform mobile_android,Application,INFO,User session started for user_id=<NUM> on platform mobile_android
+APP_019,Application log level dynamically updated from INFO to DEBUG by admin,Application,INFO,Application log level dynamically updated from INFO to DEBUG by admin
+APP_020,Application worker thread 4 crashed with uncaught RuntimeError in task_dispatcher.py,Application,ERROR,Application worker thread <NUM> crashed with uncaught RuntimeError in <PATH>
+APP_021,Failed to compile regex pattern: unescaped character class range in filter,Application,ERROR,Failed to compile regex pattern: unescaped character class range in filter
+APP_022,Application cache hit ratio 94.2% across 10000 lookups,Application,INFO,Application cache hit ratio <NUM>.<NUM>% across <NUM> lookups
+APP_023,Application feature flag experiment_checkout_v2 enabled for 10% of users,Application,INFO,Application feature flag experiment_checkout_v2 enabled for <NUM>% of users
+APP_024,Missing mandatory environment variable DATABASE_URL during application bootstrap,Application,ERROR,Missing mandatory environment variable DATABASE_URL during application bootstrap
+APP_025,Application graceful shutdown initiated: waiting for 4 active requests to finish,Application,INFO,Application graceful shutdown initiated: waiting for <NUM> active requests to finish
+APP_026,Invalid request format: field email must contain valid email address format,Application,WARNING,Invalid request format: field email must contain valid email address format
+APP_027,Application startup completed in 2450ms: listening on 0.0.0.0:8080,Application,INFO,Application startup completed in <DURATION>: listening on <IP>:<NUM>
+APP_028,Serialization error: circular reference detected in entity UserAccount,Application,ERROR,Serialization error: circular reference detected in entity UserAccount
+APP_029,Application queue processing worker paused: downstream service backpressure,Application,WARNING,Application queue processing worker paused: downstream service backpressure
+APP_030,Dependency injection failed: bean of type PaymentGateway could not be located,Application,ERROR,Dependency injection failed: bean of type PaymentGateway could not be located
+APP_031,Application telemetry dispatched to Datadog in 85ms: 42 metrics submitted,Application,INFO,Application telemetry dispatched to Datadog in <DURATION>: <NUM> metrics submitted
+APP_032,Batch job invoice_generation completed: 520 invoices created in 14000ms,Application,INFO,Batch job invoice_generation completed: <NUM> invoices created in <DURATION>
+APP_033,Version mismatch: client version 1.2.0 is older than minimum supported 2.0.0,Application,WARNING,Version mismatch: client version <NUM>.<NUM>.<NUM> is older than minimum supported <NUM>.<NUM>.<NUM>
+APP_034,ClassCastException in DataTransformer: String cannot be cast to Integer at line 88,Application,ERROR,ClassCastException in DataTransformer: String cannot be cast to Integer at line <NUM>
+APP_035,Application plugin notification_slack initialized successfully in 45ms,Application,INFO,Application plugin notification_slack initialized successfully in <DURATION>
+APP_036,Failed to load application resource: file /app/resources/templates/en.json missing,Application,ERROR,Failed to load application resource: file <PATH> missing
+APP_037,Application thread deadlock warning: lock cycle detected between thread 5 and thread 8,Application,WARNING,Application thread deadlock warning: lock cycle detected between thread <NUM> and thread <NUM>
+APP_038,Request body validation failed: required parameter account_id is null,Application,WARNING,Request body validation failed: required parameter account_id is null
+APP_039,Event bus published event OrderPlacedEvent with payload size 1024 bytes,Application,INFO,Event bus published event OrderPlacedEvent with payload size <NUM> bytes
+APP_040,Unhandled promise rejection: Error: timeout of 5000ms exceeded in apiClient,Application,ERROR,Unhandled promise rejection: Error: timeout of <DURATION> exceeded in apiClient
+APP_041,Application warm-up request executed successfully for endpoint /api/v2/catalog in 320ms,Application,INFO,Application warm-up request executed successfully for endpoint <PATH> in <DURATION>
+APP_042,Cron job schedule trigger missed for job sync_external_inventory by 120s,Application,WARNING,Cron job schedule trigger missed for job sync_external_inventory by <DURATION>
+APP_043,Microservice auth-service registered with service registry consul at 10.0.1.20,Application,INFO,Microservice auth-service registered with service registry consul at <IP>
+APP_044,Failed to execute command: external process ffmpeg returned exit code 1,Application,ERROR,Failed to execute command: external process ffmpeg returned exit code <NUM>
+APP_045,Data validation warning: customer age value 150 is out of plausible range,Application,WARNING,Data validation warning: customer age value <NUM> is out of plausible range
+APP_046,Application metrics server started successfully on http://0.0.0.0:9090/metrics,Application,INFO,Application metrics server started successfully on <PATH>
+APP_047,Service inventory-service circuit breaker closed: service recovered to healthy status,Application,INFO,Service inventory-service circuit breaker closed: service recovered to healthy status
+APP_048,Failed to unmarshal XML response from supplier API: unexpected closing tag </item>,Application,ERROR,Failed to unmarshal XML response from supplier API: unexpected closing tag </item>
+APP_049,Application rate limit warning: internal worker dispatch rate exceeded 500 tasks/s,Application,WARNING,Application rate limit warning: internal worker dispatch rate exceeded <NUM> tasks/s
+APP_050,Application completed health probe ping in 2ms: all subsystems nominal,Application,INFO,Application completed health probe ping in <DURATION>: all subsystems nominal

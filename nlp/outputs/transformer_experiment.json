@@ -1,0 +1,87 @@
+{
+  "metadata": {
+    "model": "EncoderDecoderTransformer",
+    "d_model": 32,
+    "num_heads": 2,
+    "num_encoder_layers": 2,
+    "num_decoder_layers": 2,
+    "d_ff": 64,
+    "src_vocab_size": 896,
+    "tgt_vocab_size": 713,
+    "epochs": 5,
+    "train_duration_seconds": 0.576,
+    "parameters": 117001
+  },
+  "evaluation": {
+    "train_loss_final": 4.8545,
+    "val_loss_final": 5.6057,
+    "test_loss": 5.509,
+    "test_token_accuracy": 0.1805
+  },
+  "history": {
+    "train_loss": [
+      6.4496,
+      5.8478,
+      5.3908,
+      5.077,
+      4.8545
+    ],
+    "val_loss": [
+      6.1116,
+      5.8118,
+      5.647,
+      5.6015,
+      5.6057
+    ]
+  },
+  "sample_prediction": {
+    "input": "Database connection pool exhausted: 20 of 20 connections in use at 10.0.1.25:5432 after 4120ms",
+    "input_tokens": [
+      "database",
+      "connection",
+      "pool",
+      "exhausted",
+      ":",
+      "20",
+      "of",
+      "20",
+      "connections",
+      "in",
+      "use",
+      "at",
+      "10.0.1.25",
+      ":",
+      "5432",
+      "after",
+      "4120ms"
+    ],
+    "greedy_predicted_tokens": [
+      "database",
+      "connection",
+      "to",
+      "connection",
+      "to",
+      "connection",
+      "to",
+      "connection",
+      "to",
+      "connection",
+      "to",
+      "connection",
+      "to",
+      "connection",
+      "to",
+      "connection",
+      "to",
+      "connection",
+      "to",
+      "connection",
+      "to",
+      "connection",
+      "to",
+      "connection",
+      "to"
+    ]
+  },
+  "educational_disclaimer": "This experiment was trained on an educational 250-row synthetic dataset. It validates architecture correctness (attention masking, teacher forcing, sinusoidal encodings, backpropagation) and does NOT represent production generalization or production-grade sequence-to-sequence translation."
+}

@@ -1,0 +1,38 @@
+{
+  "metadata": {
+    "model_architecture": "EducationalBERTClassifier (Randomly Initialized)",
+    "is_pretrained_weights": false,
+    "vocab_size": 896,
+    "hidden_size": 32,
+    "epochs": 5,
+    "batch_size": 32,
+    "learning_rate": 0.005,
+    "training_duration_seconds": 0.654,
+    "num_train_samples": 175,
+    "num_val_samples": 38,
+    "num_test_samples": 37
+  },
+  "history": {
+    "train_loss": [
+      1.6301,
+      1.6426,
+      1.6107,
+      1.5504,
+      1.5021
+    ],
+    "val_loss": [
+      1.7446,
+      1.6587,
+      1.6172,
+      1.6604,
+      1.6251
+    ]
+  },
+  "evaluation_metrics": {
+    "accuracy": 0.2703,
+    "precision_macro": 0.3127,
+    "recall_macro": 0.2762,
+    "f1_macro": 0.2039
+  },
+  "educational_disclaimer": "Trained on an educational 250-row synthetic dataset. These metrics demonstrate pipeline mechanics (tokenization, [CLS] pooling, classification head backpropagation) and do NOT claim production-grade generalization or commercial-level language understanding."
+}

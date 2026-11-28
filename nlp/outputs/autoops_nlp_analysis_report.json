@@ -1,0 +1,718 @@
+{
+  "metadata": {
+    "report_title": "AutoOps AI - End-to-End NLP Log Analysis Report",
+    "timestamp_utc": "2026-11-28T07:10:36.317200+00:00",
+    "autoops_version": "AutoOps AI Phase 5.8",
+    "total_logs_analyzed": 6,
+    "model_configuration": {
+      "pipeline": "AutoOpsNLPPipeline (Subphase 5.8)",
+      "classification_adapter": "AdaptiveLogClassifier",
+      "similarity_engine": "TF-IDF Cosine Vectorizer",
+      "historical_corpus_size": 250
+    }
+  },
+  "executive_summary": {
+    "priority_breakdown": {
+      "P1_CRITICAL": 3,
+      "P2_HIGH": 2,
+      "P4_LOW": 1
+    },
+    "category_breakdown": {
+      "Database": 1,
+      "Security": 1,
+      "Network": 1,
+      "Resource": 1,
+      "Application": 2
+    },
+    "highest_priority_detected": "P1_CRITICAL"
+  },
+  "actionable_investigation_items": [
+    "Check active client connections against max_connections pool setting.",
+    "Identify long-running or uncommitted database transactions holding connections.",
+    "Review container/host memory utilization, heap dumps, and disk usage.",
+    "Consider scaling resource limits or provisioning additional worker nodes.",
+    "Audit caller credentials, token expiration, and security group permissions.",
+    "Check for unusual request origins or potential credential brute-forcing.",
+    "Verify downstream endpoint availability and network route round-trip times.",
+    "Inspect stack trace at referenced file and line numbers.",
+    "Validate input parameters and preconditions leading to the failure."
+  ],
+  "detailed_incident_analyses": [
+    {
+      "original_message": "Database connection pool exhausted: 20 of 20 connections in use at 10.0.1.25:5432 after 4120ms",
+      "preprocessed_message": "database connection pool exhausted: <NUM> of <NUM> connections in use at <IP>:<NUM> after <DURATION>",
+      "tokens": [
+        "database",
+        "connection",
+        "pool",
+        "exhausted",
+        "<NUM>",
+        "of",
+        "<NUM>",
+        "connections",
+        "in",
+        "use",
+        "at",
+        "<IP>",
+        "<NUM>",
+        "after",
+        "<DURATION>"
+      ],
+      "classification": {
+        "category": "Database",
+        "category_id": 0,
+        "confidence": 0.6667,
+        "model_name": "heuristic_keyword_classifier",
+        "probabilities": {
+          "Database": 0.6667,
+          "Network": 0.0,
+          "Security": 0.0,
+          "Resource": 0.3333,
+          "Application": 0.0
+        },
+        "disclaimer": "Confidence values represent uncalibrated heuristic scores."
+      },
+      "error_analysis": {
+        "raw_message": "Database connection pool exhausted: 20 of 20 connections in use at 10.0.1.25:5432 after 4120ms",
+        "category": "Database",
+        "observed_evidence": {
+          "exceptions": [],
+          "file_references": [],
+          "ip_endpoints": [
+            "10.0.1.25:5432"
+          ],
+          "durations": [
+            "4120ms"
+          ],
+          "status_codes": [],
+          "domain_flags": {
+            "database_indicators": true,
+            "network_indicators": false,
+            "security_indicators": false,
+            "resource_indicators": true,
+            "application_indicators": false
+          }
+        },
+        "possible_interpretation": "Database client connection pool saturation detected. System resource capacity threshold exceeded.",
+        "suggested_investigation_steps": [
+          "Check active client connections against max_connections pool setting.",
+          "Identify long-running or uncommitted database transactions holding connections.",
+          "Review container/host memory utilization, heap dumps, and disk usage.",
+          "Consider scaling resource limits or provisioning additional worker nodes."
+        ],
+        "disclaimer": "Rule-based diagnostic triage derived from observed log patterns; does NOT prove root-cause certainty."
+      },
+      "prioritization": {
+        "priority": "P1_CRITICAL",
+        "priority_score": 7.0,
+        "contributing_factors": [
+          "Base severity 'CRITICAL' contributed +4.0",
+          "Resource or connection pool saturation detected (+1.5)",
+          "High incident recurrence (12 events) (+1.5)"
+        ],
+        "decision_rules": [
+          "Rule SEV_CRITICAL",
+          "Rule RESOURCE_POOL_EXHAUSTION",
+          "Rule FREQUENCY_HIGH"
+        ],
+        "disclaimer": "Prioritization represents heuristic triage ranking; does NOT reflect certified business risk."
+      },
+      "similar_historical_errors": [
+        {
+          "match_rank": 1,
+          "similarity_score": 0.5959,
+          "log_id": "DAT_005",
+          "message": "Database connection pool nearing capacity: 18 of 20 connections in use",
+          "category": "Database",
+          "severity": "WARNING",
+          "notice": "High semantic similarity reflects textual overlap; verify root cause independently."
+        },
+        {
+          "match_rank": 2,
+          "similarity_score": 0.4044,
+          "log_id": "DAT_034",
+          "message": "Database connection pool resized: maximum connections adjusted from 20 to 50",
+          "category": "Database",
+          "severity": "INFO",
+          "notice": "High semantic similarity reflects textual overlap; verify root cause independently."
+        },
+        {
+          "match_rank": 3,
+          "similarity_score": 0.3761,
+          "log_id": "DAT_001",
+          "message": "Database connection failed: connection pool exhausted (20/20 active)",
+          "category": "Database",
+          "severity": "ERROR",
+          "notice": "High semantic similarity reflects textual overlap; verify root cause independently."
+        }
+      ],
+      "operational_metadata": {
+        "inferred_severity": "CRITICAL",
+        "occurrences": 12
+      }
+    },
+    {
+      "original_message": "Security sandbox violation: worker attempted prohibited system call execve from IP 192.168.1.100",
+      "preprocessed_message": "security sandbox violation: worker attempted prohibited system call execve from ip <IP>",
+      "tokens": [
+        "security",
+        "sandbox",
+        "violation",
+        "worker",
+        "attempted",
+        "prohibited",
+        "system",
+        "call",
+        "execve",
+        "from",
+        "ip",
+        "<IP>"
+      ],
+      "classification": {
+        "category": "Security",
+        "category_id": 2,
+        "confidence": 1.0,
+        "model_name": "heuristic_keyword_classifier",
+        "probabilities": {
+          "Database": 0.0,
+          "Network": 0.0,
+          "Security": 1.0,
+          "Resource": 0.0,
+          "Application": 0.0
+        },
+        "disclaimer": "Confidence values represent uncalibrated heuristic scores."
+      },
+      "error_analysis": {
+        "raw_message": "Security sandbox violation: worker attempted prohibited system call execve from IP 192.168.1.100",
+        "category": "Security",
+        "observed_evidence": {
+          "exceptions": [],
+          "file_references": [],
+          "ip_endpoints": [
+            "192.168.1.100"
+          ],
+          "durations": [],
+          "status_codes": [],
+          "domain_flags": {
+            "database_indicators": false,
+            "network_indicators": false,
+            "security_indicators": true,
+            "resource_indicators": false,
+            "application_indicators": false
+          }
+        },
+        "possible_interpretation": "Access control rejection: authorization or authentication check failed.",
+        "suggested_investigation_steps": [
+          "Audit caller credentials, token expiration, and security group permissions.",
+          "Check for unusual request origins or potential credential brute-forcing."
+        ],
+        "disclaimer": "Rule-based diagnostic triage derived from observed log patterns; does NOT prove root-cause certainty."
+      },
+      "prioritization": {
+        "priority": "P1_CRITICAL",
+        "priority_score": 5.5,
+        "contributing_factors": [
+          "Base severity 'CRITICAL' contributed +4.0",
+          "Security or authorization violation indicators detected (+1.5)"
+        ],
+        "decision_rules": [
+          "Rule SEV_CRITICAL",
+          "Rule SECURITY_VIOLATION"
+        ],
+        "disclaimer": "Prioritization represents heuristic triage ranking; does NOT reflect certified business risk."
+      },
+      "similar_historical_errors": [
+        {
+          "match_rank": 1,
+          "similarity_score": 0.8267,
+          "log_id": "SEC_043",
+          "message": "Security sandbox violation: worker attempted prohibited system call execve",
+          "category": "Security",
+          "severity": "ERROR",
+          "notice": "High semantic similarity reflects textual overlap; verify root cause independently."
+        },
+        {
+          "match_rank": 2,
+          "similarity_score": 0.2403,
+          "log_id": "SEC_037",
+          "message": "Failed login attempt for unknown username test_admin from IP 198.51.100.8",
+          "category": "Security",
+          "severity": "WARNING",
+          "notice": "High semantic similarity reflects textual overlap; verify root cause independently."
+        },
+        {
+          "match_rank": 3,
+          "similarity_score": 0.239,
+          "log_id": "SEC_029",
+          "message": "Expired session cookie purged for session_id=sess_99214a from IP 192.168.1.30",
+          "category": "Security",
+          "severity": "INFO",
+          "notice": "High semantic similarity reflects textual overlap; verify root cause independently."
+        }
+      ],
+      "operational_metadata": {
+        "inferred_severity": "CRITICAL",
+        "occurrences": 1
+      }
+    },
+    {
+      "original_message": "HTTP 504 Gateway Timeout: upstream server 10.0.3.15:8080 failed to respond within 15000ms",
+      "preprocessed_message": "http <NUM> gateway timeout: upstream server <IP>:<NUM> failed to respond within <DURATION>",
+      "tokens": [
+        "http",
+        "<NUM>",
+        "gateway",
+        "timeout",
+        "upstream",
+        "server",
+        "<IP>",
+        "<NUM>",
+        "failed",
+        "to",
+        "respond",
+        "within",
+        "<DURATION>"
+      ],
+      "classification": {
+        "category": "Network",
+        "category_id": 1,
+        "confidence": 0.8,
+        "model_name": "heuristic_keyword_classifier",
+        "probabilities": {
+          "Database": 0.0,
+          "Network": 0.8,
+          "Security": 0.0,
+          "Resource": 0.0,
+          "Application": 0.2
+        },
+        "disclaimer": "Confidence values represent uncalibrated heuristic scores."
+      },
+      "error_analysis": {
+        "raw_message": "HTTP 504 Gateway Timeout: upstream server 10.0.3.15:8080 failed to respond within 15000ms",
+        "category": "Network",
+        "observed_evidence": {
+          "exceptions": [],
+          "file_references": [],
+          "ip_endpoints": [
+            "10.0.3.15:8080"
+          ],
+          "durations": [
+            "15000ms"
+          ],
+          "status_codes": [
+            "504"
+          ],
+          "domain_flags": {
+            "database_indicators": false,
+            "network_indicators": true,
+            "security_indicators": false,
+            "resource_indicators": false,
+            "application_indicators": false
+          }
+        },
+        "possible_interpretation": "Network request failed to complete within expected latency boundary.",
+        "suggested_investigation_steps": [
+          "Verify downstream endpoint availability and network route round-trip times."
+        ],
+        "disclaimer": "Rule-based diagnostic triage derived from observed log patterns; does NOT prove root-cause certainty."
+      },
+      "prioritization": {
+        "priority": "P2_HIGH",
+        "priority_score": 4.5,
+        "contributing_factors": [
+          "Base severity 'ERROR' contributed +3.0",
+          "Network connectivity failure or timeout detected (+1.0)",
+          "Repeated incident occurrence (4 events) (+0.5)"
+        ],
+        "decision_rules": [
+          "Rule SEV_ERROR",
+          "Rule NETWORK_DEGRADATION",
+          "Rule FREQUENCY_MODERATE"
+        ],
+        "disclaimer": "Prioritization represents heuristic triage ranking; does NOT reflect certified business risk."
+      },
+      "similar_historical_errors": [
+        {
+          "match_rank": 1,
+          "similarity_score": 0.817,
+          "log_id": "NET_001",
+          "message": "HTTP 502 Bad Gateway: upstream server 10.0.3.15:8080 failed to respond within 10000ms",
+          "category": "Network",
+          "severity": "ERROR",
+          "notice": "High semantic similarity reflects textual overlap; verify root cause independently."
+        },
+        {
+          "match_rank": 2,
+          "similarity_score": 0.2416,
+          "log_id": "NET_037",
+          "message": "Upstream keepalive connection timeout: closed idle connection to 10.0.3.18:80",
+          "category": "Network",
+          "severity": "INFO",
+          "notice": "High semantic similarity reflects textual overlap; verify root cause independently."
+        },
+        {
+          "match_rank": 3,
+          "similarity_score": 0.2349,
+          "log_id": "APP_017",
+          "message": "Failed to send email alert: SMTP server unreachable at smtp.sendgrid.net:587",
+          "category": "Application",
+          "severity": "ERROR",
+          "notice": "High semantic similarity reflects textual overlap; verify root cause independently."
+        }
+      ],
+      "operational_metadata": {
+        "inferred_severity": "ERROR",
+        "occurrences": 4
+      }
+    },
+    {
+      "original_message": "Out of memory: Kill process 8912 (java) score 850 or sacrifice child in /var/log/syslog at line 410",
+      "preprocessed_message": "out of memory: kill process <NUM> (java) score <NUM> or sacrifice child in <PATH> at line <NUM>",
+      "tokens": [
+        "out",
+        "of",
+        "memory",
+        "kill",
+        "process",
+        "<NUM>",
+        "java",
+        "score",
+        "<NUM>",
+        "or",
+        "sacrifice",
+        "child",
+        "in",
+        "<PATH>",
+        "at",
+        "line",
+        "<NUM>"
+      ],
+      "classification": {
+        "category": "Resource",
+        "category_id": 3,
+        "confidence": 1.0,
+        "model_name": "heuristic_keyword_classifier",
+        "probabilities": {
+          "Database": 0.0,
+          "Network": 0.0,
+          "Security": 0.0,
+          "Resource": 1.0,
+          "Application": 0.0
+        },
+        "disclaimer": "Confidence values represent uncalibrated heuristic scores."
+      },
+      "error_analysis": {
+        "raw_message": "Out of memory: Kill process 8912 (java) score 850 or sacrifice child in /var/log/syslog at line 410",
+        "category": "Resource",
+        "observed_evidence": {
+          "exceptions": [],
+          "file_references": [],
+          "ip_endpoints": [],
+          "durations": [],
+          "status_codes": [],
+          "domain_flags": {
+            "database_indicators": false,
+            "network_indicators": false,
+            "security_indicators": false,
+            "resource_indicators": true,
+            "application_indicators": false
+          }
+        },
+        "possible_interpretation": "System resource capacity threshold exceeded.",
+        "suggested_investigation_steps": [
+          "Review container/host memory utilization, heap dumps, and disk usage.",
+          "Consider scaling resource limits or provisioning additional worker nodes."
+        ],
+        "disclaimer": "Rule-based diagnostic triage derived from observed log patterns; does NOT prove root-cause certainty."
+      },
+      "prioritization": {
+        "priority": "P1_CRITICAL",
+        "priority_score": 6.0,
+        "contributing_factors": [
+          "Base severity 'CRITICAL' contributed +4.0",
+          "Critical resource disruption keywords detected (+2.0)"
+        ],
+        "decision_rules": [
+          "Rule SEV_CRITICAL",
+          "Rule RESOURCE_CRITICAL_DISRUPTION"
+        ],
+        "disclaimer": "Prioritization represents heuristic triage ranking; does NOT reflect certified business risk."
+      },
+      "similar_historical_errors": [
+        {
+          "match_rank": 1,
+          "similarity_score": 0.4793,
+          "log_id": "RES_041",
+          "message": "Zstandard compression freed 420MB disk space in /var/log/archive",
+          "category": "Resource",
+          "severity": "INFO",
+          "notice": "High semantic similarity reflects textual overlap; verify root cause independently."
+        },
+        {
+          "match_rank": 2,
+          "similarity_score": 0.4559,
+          "log_id": "SEC_022",
+          "message": "Security audit log written to secure vault at /var/log/audit/audit_sec.log",
+          "category": "Security",
+          "severity": "INFO",
+          "notice": "High semantic similarity reflects textual overlap; verify root cause independently."
+        },
+        {
+          "match_rank": 3,
+          "similarity_score": 0.4234,
+          "log_id": "RES_004",
+          "message": "Disk write failed: no space left on device for /var/log/audit.log",
+          "category": "Resource",
+          "severity": "ERROR",
+          "notice": "High semantic similarity reflects textual overlap; verify root cause independently."
+        }
+      ],
+      "operational_metadata": {
+        "inferred_severity": "CRITICAL",
+        "occurrences": 1
+      }
+    },
+    {
+      "original_message": "Unhandled NullPointerException at com.autoops.service.PaymentProcessor.process(PaymentProcessor.java:142)",
+      "preprocessed_message": "unhandled nullpointerexception at com.autoops.service.paymentprocessor.process(paymentprocessor.java:<NUM>)",
+      "tokens": [
+        "unhandled",
+        "nullpointerexception",
+        "at",
+        "com.autoops.service.paymentprocessor.process",
+        "paymentprocessor.java",
+        "<NUM>"
+      ],
+      "classification": {
+        "category": "Application",
+        "category_id": 4,
+        "confidence": 1.0,
+        "model_name": "heuristic_keyword_classifier",
+        "probabilities": {
+          "Database": 0.0,
+          "Network": 0.0,
+          "Security": 0.0,
+          "Resource": 0.0,
+          "Application": 1.0
+        },
+        "disclaimer": "Confidence values represent uncalibrated heuristic scores."
+      },
+      "error_analysis": {
+        "raw_message": "Unhandled NullPointerException at com.autoops.service.PaymentProcessor.process(PaymentProcessor.java:142)",
+        "category": "Application",
+        "observed_evidence": {
+          "exceptions": [
+            "NullPointerException"
+          ],
+          "file_references": [
+            "PaymentProcessor.java:142"
+          ],
+          "ip_endpoints": [],
+          "durations": [],
+          "status_codes": [],
+          "domain_flags": {
+            "database_indicators": false,
+            "network_indicators": false,
+            "security_indicators": false,
+            "resource_indicators": false,
+            "application_indicators": true
+          }
+        },
+        "possible_interpretation": "Internal software defect or unhandled exception during execution.",
+        "suggested_investigation_steps": [
+          "Inspect stack trace at referenced file and line numbers.",
+          "Validate input parameters and preconditions leading to the failure."
+        ],
+        "disclaimer": "Rule-based diagnostic triage derived from observed log patterns; does NOT prove root-cause certainty."
+      },
+      "prioritization": {
+        "priority": "P2_HIGH",
+        "priority_score": 3.5,
+        "contributing_factors": [
+          "Base severity 'ERROR' contributed +3.0",
+          "Repeated incident occurrence (3 events) (+0.5)"
+        ],
+        "decision_rules": [
+          "Rule SEV_ERROR",
+          "Rule FREQUENCY_MODERATE"
+        ],
+        "disclaimer": "Prioritization represents heuristic triage ranking; does NOT reflect certified business risk."
+      },
+      "similar_historical_errors": [
+        {
+          "match_rank": 1,
+          "similarity_score": 0.3706,
+          "log_id": "APP_015",
+          "message": "Unhandled TypeError: cannot read properties of undefined (reading email)",
+          "category": "Application",
+          "severity": "ERROR",
+          "notice": "High semantic similarity reflects textual overlap; verify root cause independently."
+        },
+        {
+          "match_rank": 2,
+          "similarity_score": 0.3397,
+          "log_id": "APP_001",
+          "message": "Unhandled NullPointerException in UserController at line 142 in auth-service",
+          "category": "Application",
+          "severity": "ERROR",
+          "notice": "High semantic similarity reflects textual overlap; verify root cause independently."
+        },
+        {
+          "match_rank": 3,
+          "similarity_score": 0.2906,
+          "log_id": "RES_015",
+          "message": "Cache cleared: 142 items purged successfully reclaiming 240MB RAM",
+          "category": "Resource",
+          "severity": "INFO",
+          "notice": "High semantic similarity reflects textual overlap; verify root cause independently."
+        }
+      ],
+      "operational_metadata": {
+        "inferred_severity": "ERROR",
+        "occurrences": 3
+      }
+    },
+    {
+      "original_message": "Routine health check passed successfully for service auth-service on port 8080",
+      "preprocessed_message": "routine health check passed successfully for service auth-service on port <NUM>",
+      "tokens": [
+        "routine",
+        "health",
+        "check",
+        "passed",
+        "successfully",
+        "for",
+        "service",
+        "auth",
+        "service",
+        "on",
+        "port",
+        "<NUM>"
+      ],
+      "classification": {
+        "category": "Application",
+        "category_id": 4,
+        "confidence": 0.2,
+        "model_name": "heuristic_keyword_classifier",
+        "probabilities": {
+          "Database": 0.2,
+          "Network": 0.2,
+          "Security": 0.2,
+          "Resource": 0.2,
+          "Application": 0.2
+        },
+        "disclaimer": "Confidence values represent uncalibrated heuristic scores."
+      },
+      "error_analysis": {
+        "raw_message": "Routine health check passed successfully for service auth-service on port 8080",
+        "category": "Application",
+        "observed_evidence": {
+          "exceptions": [],
+          "file_references": [],
+          "ip_endpoints": [],
+          "durations": [],
+          "status_codes": [],
+          "domain_flags": {
+            "database_indicators": false,
+            "network_indicators": false,
+            "security_indicators": false,
+            "resource_indicators": false,
+            "application_indicators": true
+          }
+        },
+        "possible_interpretation": "Internal software defect or unhandled exception during execution.",
+        "suggested_investigation_steps": [
+          "Inspect stack trace at referenced file and line numbers.",
+          "Validate input parameters and preconditions leading to the failure."
+        ],
+        "disclaimer": "Rule-based diagnostic triage derived from observed log patterns; does NOT prove root-cause certainty."
+      },
+      "prioritization": {
+        "priority": "P4_LOW",
+        "priority_score": -1.0,
+        "contributing_factors": [
+          "Base severity 'INFO' contributed +1.0",
+          "Routine operational or success indicators detected (-2.0)"
+        ],
+        "decision_rules": [
+          "Rule SEV_INFO",
+          "Rule ROUTINE_SUCCESS_SUPPRESSION"
+        ],
+        "disclaimer": "Prioritization represents heuristic triage ranking; does NOT reflect certified business risk."
+      },
+      "similar_historical_errors": [
+        {
+          "match_rank": 1,
+          "similarity_score": 0.4287,
+          "log_id": "APP_004",
+          "message": "Scheduled health check passed for all 12 registered microservices",
+          "category": "Application",
+          "severity": "INFO",
+          "notice": "High semantic similarity reflects textual overlap; verify root cause independently."
+        },
+        {
+          "match_rank": 2,
+          "similarity_score": 0.3827,
+          "log_id": "APP_043",
+          "message": "Microservice auth-service registered with service registry consul at 10.0.1.20",
+          "category": "Application",
+          "severity": "INFO",
+          "notice": "High semantic similarity reflects textual overlap; verify root cause independently."
+        },
+        {
+          "match_rank": 3,
+          "similarity_score": 0.3525,
+          "log_id": "DAT_009",
+          "message": "Database health check passed: latency 1.2ms to read replica",
+          "category": "Database",
+          "severity": "INFO",
+          "notice": "High semantic similarity reflects textual overlap; verify root cause independently."
+        }
+      ],
+      "operational_metadata": {
+        "inferred_severity": "INFO",
+        "occurrences": 1
+      }
+    }
+  ],
+  "limitations_and_disclaimer": "This report was generated using educational heuristic, statistical, and deep learning components trained on synthetic log data. Priorities and error analyses represent triage recommendations based on observed textual evidence and do NOT constitute certified business impact ratings or verified root-cause determinations.",
+  "search_demonstrations": {
+    "database pool exhausted": [
+      {
+        "log_id": "RES_010",
+        "message": "Thread starvation detected: worker thread pool exhausted with 64 threads waiting",
+        "category": "Resource",
+        "severity": "ERROR",
+        "relevance_score": 0.395,
+        "search_rank": 1
+      },
+      {
+        "log_id": "DAT_001",
+        "message": "Database connection failed: connection pool exhausted (20/20 active)",
+        "category": "Database",
+        "severity": "ERROR",
+        "relevance_score": 0.3692,
+        "search_rank": 2
+      }
+    ],
+    "gateway timeout 504": [
+      {
+        "log_id": "NET_017",
+        "message": "Outgoing HTTP request to https://webhook.site/api returned 504 Gateway Timeout",
+        "category": "Network",
+        "severity": "ERROR",
+        "relevance_score": 0.4,
+        "search_rank": 1
+      },
+      {
+        "log_id": "APP_040",
+        "message": "Unhandled promise rejection: Error: timeout of 5000ms exceeded in apiClient",
+        "category": "Application",
+        "severity": "ERROR",
+        "relevance_score": 0.1292,
+        "search_rank": 2
+      }
+    ],
+    "prohibited syscall": []
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "title": "AutoOps AI - Cross-Architecture NLP Model Comparison",
+  "dataset": "log_nlp_dataset.csv (250 domain-specific synthetic logs, 5 classes)",
+  "models": {
+    "Phase 5.4 RNN": {
+      "architecture_type": "Recurrent Sequence Model",
+      "parameters": 23621,
+      "test_accuracy": 0.25,
+      "test_f1_macro": 0.2139,
+      "status": "EVALUATED"
+    },
+    "Phase 5.4 GRU": {
+      "architecture_type": "Recurrent Sequence Model",
+      "parameters": 27845,
+      "test_accuracy": 0.5,
+      "test_f1_macro": 0.4895,
+      "status": "EVALUATED"
+    },
+    "Phase 5.4 LSTM": {
+      "architecture_type": "Recurrent Sequence Model",
+      "parameters": 29957,
+      "test_accuracy": 0.425,
+      "test_f1_macro": 0.3878,
+      "status": "EVALUATED"
+    },
+    "Phase 5.5 Attention-Pooled Classifier": {
+      "architecture_type": "Multi-Head Self-Attention + Additive Pooling",
+      "parameters": "~28,500",
+      "test_accuracy": 0.3243,
+      "test_f1_macro": "N/A (single-metric report)",
+      "status": "EVALUATED"
+    },
+    "Phase 5.6 Seq2Seq Transformer": {
+      "architecture_type": "Encoder-Decoder Transformer (Vaswani et al.)",
+      "parameters": 117001,
+      "test_loss": 5.509,
+      "token_accuracy": 0.1805,
+      "status": "EVALUATED"
+    },
+    "Phase 5.7 Educational BERT Classifier": {
+      "architecture_type": "Bidirectional Transformer + [CLS] Pooler (Randomly Initialized)",
+      "is_pretrained_weights": false,
+      "test_accuracy": 0.2703,
+      "test_f1_macro": 0.2039,
+      "test_precision_macro": 0.3127,
+      "test_recall_macro": 0.2762,
+      "status": "EVALUATED"
+    },
+    "Pretrained BERT / DistilBERT": {
+      "architecture_type": "Pretrained Hugging Face Transformer",
+      "is_pretrained_weights": true,
+      "status": "NOT_EVALUATED (Pretrained weights not present in local filesystem; automatic downloads prohibited)",
+      "note": "Can be executed by providing a local model directory to run_finetuning_experiment(pretrained_model_path=...)"
+    }
+  }
+}

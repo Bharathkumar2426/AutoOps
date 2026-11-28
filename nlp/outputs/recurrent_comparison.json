@@ -1,0 +1,113 @@
+{
+  "metadata": {
+    "dataset": "log_nlp_dataset.csv",
+    "total_samples": 250,
+    "train_samples": 175,
+    "val_samples": 35,
+    "test_samples": 40,
+    "vocab_size": 667,
+    "embedding_dim": 32,
+    "hidden_dim": 32,
+    "epochs": 5,
+    "random_seed": 42,
+    "educational_notice": "Benchmark performed on a 250-sample synthetic dataset. Results illustrate architectural trade-offs and gradient stability, not evidence of production generalization."
+  },
+  "models": {
+    "rnn": {
+      "cell_type": "rnn",
+      "parameter_count": 23621,
+      "train_loss_per_epoch": [
+        1.6605,
+        1.3414,
+        1.0885,
+        0.7542,
+        0.5435
+      ],
+      "val_loss_per_epoch": [
+        1.4566,
+        1.4535,
+        1.5285,
+        1.5869,
+        1.742
+      ],
+      "grad_norms_per_epoch": [
+        1.1223,
+        1.0647,
+        1.1438,
+        1.3153,
+        1.309
+      ],
+      "training_time_seconds": 0.2095,
+      "test_metrics": {
+        "accuracy": 0.25,
+        "macro_precision": 0.2514,
+        "macro_recall": 0.25,
+        "macro_f1": 0.2139
+      }
+    },
+    "lstm": {
+      "cell_type": "lstm",
+      "parameter_count": 29957,
+      "train_loss_per_epoch": [
+        1.6181,
+        1.4541,
+        1.1616,
+        0.6953,
+        0.3497
+      ],
+      "val_loss_per_epoch": [
+        1.5811,
+        1.5541,
+        1.6045,
+        2.0659,
+        2.2754
+      ],
+      "grad_norms_per_epoch": [
+        0.3928,
+        0.4428,
+        0.7244,
+        0.8461,
+        0.9401
+      ],
+      "training_time_seconds": 0.1988,
+      "test_metrics": {
+        "accuracy": 0.425,
+        "macro_precision": 0.5006,
+        "macro_recall": 0.425,
+        "macro_f1": 0.3878
+      }
+    },
+    "gru": {
+      "cell_type": "gru",
+      "parameter_count": 27845,
+      "train_loss_per_epoch": [
+        1.6507,
+        1.3808,
+        1.0486,
+        0.5912,
+        0.2463
+      ],
+      "val_loss_per_epoch": [
+        1.5395,
+        1.4879,
+        1.4545,
+        1.4897,
+        1.6298
+      ],
+      "grad_norms_per_epoch": [
+        0.6826,
+        0.6693,
+        0.8089,
+        0.8997,
+        0.7045
+      ],
+      "training_time_seconds": 0.2166,
+      "test_metrics": {
+        "accuracy": 0.5,
+        "macro_precision": 0.5884,
+        "macro_recall": 0.5,
+        "macro_f1": 0.4895
+      }
+    }
+  }
+}

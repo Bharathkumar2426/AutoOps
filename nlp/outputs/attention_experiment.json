@@ -1,0 +1,48 @@
+{
+  "metadata": {
+    "model": "AttentionLogClassifier",
+    "d_model": 16,
+    "num_heads": 2,
+    "vocab_size": 851,
+    "epochs": 2,
+    "test_accuracy": 0.3243
+  },
+  "test_accuracy": 0.3243,
+  "history": {
+    "train_loss": [
+      1.608,
+      1.5874
+    ],
+    "val_loss": [
+      1.5773,
+      1.574
+    ]
+  },
+  "sample_tokens": [
+    "database",
+    "connection",
+    "pool",
+    "exhausted",
+    "<NUM>",
+    "<NUM>",
+    "connections",
+    "use",
+    "<IP>",
+    "<NUM>",
+    "<DURATION>"
+  ],
+  "sample_attention_weights": [
+    0.0958,
+    0.0823,
+    0.0889,
+    0.0911,
+    0.0921,
+    0.0921,
+    0.0892,
+    0.0869,
+    0.0968,
+    0.0921,
+    0.0925
+  ],
+  "visualization_path": "exp_attn.png"
+}
