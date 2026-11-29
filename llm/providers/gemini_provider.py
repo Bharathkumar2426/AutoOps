@@ -3,7 +3,7 @@
 AutoOps AI - Phase 6: LLM Engineering (Subphase 6.2)
 
 Provides:
-- GeminiProvider: Adapter integrating Google Gemini API (gemini-1.5-pro, gemini-1.5-flash).
+- GeminiProvider: Adapter integrating Google Gemini API (gemini-2.5-flash, gemini-1.5-pro).
 - Optional SDK import (supports google-genai or google-generativeai).
 - Dependency injection support for offline testing and mocking.
 - Normalizes token usage from usage_metadata, candidates finish reasons, and Google API exceptions.
@@ -34,10 +34,10 @@ from ..fundamentals.generation_config import GenerationConfig
 
 class GeminiProvider(BaseLLMProvider):
     """
-    Adapter for Google Gemini models (e.g. gemini-1.5-pro, gemini-1.5-flash).
+    Adapter for Google Gemini models (e.g. gemini-2.5-flash, gemini-1.5-pro).
     """
 
-    DEFAULT_MODEL = "gemini-1.5-flash"
+    DEFAULT_MODEL = "gemini-2.5-flash"
 
     def __init__(self, config: Optional[ProviderConfig] = None, client: Optional[Any] = None):
         cfg = config or ProviderConfig(provider="gemini", model=self.DEFAULT_MODEL)

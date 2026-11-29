@@ -361,13 +361,65 @@ class TestGeminiProvider(unittest.TestCase):
     """Tests for Google Gemini provider adapter."""
 
     def test_missing_sdk_raises_sdk_not_installed_error(self):
-        prov = GeminiProvider(ProviderConfig(provider="gemini", model="gemini-1.5-flash", api_key="gemini-key"))
+        prov = GeminiProvider(ProviderConfig(provider="gemini", model="gemini-2.5-flash", api_key="gemini-key"))
         with patch.dict("sys.modules", {"google.genai": None, "google.generativeai": None, "google": None}):
             with self.assertRaises(SDKNotInstalledError) as cm:
                 prov.generate(LLMRequest(prompt="Hello"))
             self.assertEqual(cm.exception.package_name, "google-genai")
 
+    def test_default_model_selected_when_unspecified(self):
+        """Verifies gemini-2.5-flash is the default model when no model is explicitly supplied."""
+        self.assertEqual(GeminiProvider.DEFAULT_MODEL, "gemini-2.5-flash")
+
+        mock_client = MagicMock()
+        mock_resp = MagicMock()
+        mock_resp.text = "Generated with default model"
+        mock_client.generate_content.return_value = mock_resp
+
+        # 1. No ProviderConfig passed at all
+        prov = GeminiProvider(client=mock_client)
+        self.assertEqual(prov.config.model, "gemini-2.5-flash")
+
+        req = LLMRequest(prompt="Explain stack trace")
+        self.assertIsNone(req.model)
+
+        resp = prov.generate(req)
+        self.assertEqual(resp.model, "gemini-2.5-flash")
+        self.assertEqual(resp.text, "Generated with default model")
+
+        # Verify underlying call used the new default model
+        call_kwargs = mock_client.generate_content.call_args[1]
+        self.assertEqual(call_kwargs["model"], "gemini-2.5-flash")
+
+    def test_explicit_model_precedence(self):
+        """Verifies that explicitly supplied model takes precedence at all levels."""
+        mock_client = MagicMock()
+        mock_resp = MagicMock()
+        mock_resp.text = "Generated with explicit model"
+        mock_client.generate_content.return_value = mock_resp
+
+        # Case 1: Provider has default model, request specifies explicit model
+        prov_default = GeminiProvider(client=mock_client)
+        resp1 = prov_default.generate(LLMRequest(prompt="Code review", model="gemini-1.5-pro"))
+        self.assertEqual(resp1.model, "gemini-1.5-pro")
+        self.assertEqual(mock_client.generate_content.call_args[1]["model"], "gemini-1.5-pro")
+
+        # Case 2: Provider configured with explicit model, request has no model
+        prov_explicit = GeminiProvider(
+            config=ProviderConfig(provider="gemini", model="gemini-custom-enterprise"),
+            client=mock_client
+        )
+        resp2 = prov_explicit.generate(LLMRequest(prompt="Code review"))
+        self.assertEqual(resp2.model, "gemini-custom-enterprise")
+        self.assertEqual(mock_client.generate_content.call_args[1]["model"], "gemini-custom-enterprise")
+
+        # Case 3: Request model overrides provider-configured model
+        resp3 = prov_explicit.generate(LLMRequest(prompt="Code review", model="gemini-request-override"))
+        self.assertEqual(resp3.model, "gemini-request-override")
+        self.assertEqual(mock_client.generate_content.call_args[1]["model"], "gemini-request-override")
+
     def test_mocked_successful_gemini_generation(self):
+        """Verifies response parsing with usage metadata and finish reason."""
         mock_client = MagicMock()
         mock_resp = MagicMock()
         mock_resp.text = "Gemini generated review"
@@ -385,17 +437,112 @@ class TestGeminiProvider(unittest.TestCase):
         mock_client.generate_content.return_value = mock_resp
 
         prov = GeminiProvider(
-            config=ProviderConfig(provider="gemini", model="gemini-1.5-flash"),
+            config=ProviderConfig(provider="gemini", model="gemini-2.5-flash"),
             client=mock_client
         )
 
         resp = prov.generate(LLMRequest(prompt="Review code"))
         self.assertEqual(resp.text, "Gemini generated review")
         self.assertEqual(resp.provider, "gemini")
+        self.assertEqual(resp.model, "gemini-2.5-flash")
         self.assertEqual(resp.finish_reason, "stop")
         self.assertEqual(resp.usage.input_tokens, 80)
         self.assertEqual(resp.usage.output_tokens, 35)
         self.assertEqual(resp.usage.total_tokens, 115)
+
+    def test_google_genai_sdk_client_generation(self):
+        """Verifies compatibility with google.genai Client style (client.models.generate_content)."""
+        # Create client mock with .models.generate_content
+        mock_client = MagicMock(spec=["models"])
+        mock_resp = MagicMock()
+        mock_resp.text = "google-genai client response"
+        mock_client.models.generate_content.return_value = mock_resp
+
+        prov = GeminiProvider(client=mock_client)
+        resp = prov.generate(LLMRequest(prompt="Test prompt"))
+
+        self.assertEqual(resp.text, "google-genai client response")
+        self.assertEqual(resp.model, "gemini-2.5-flash")
+        mock_client.models.generate_content.assert_called_once()
+        call_kwargs = mock_client.models.generate_content.call_args[1]
+        self.assertEqual(call_kwargs["model"], "gemini-2.5-flash")
+
+    def test_gemini_response_parsing_variants(self):
+        """Verifies parsing across candidate structures, finish reasons, and missing usage."""
+        mock_client = MagicMock()
+
+        # Subcase A: text in candidate parts rather than top-level .text
+        mock_part = MagicMock()
+        mock_part.text = "Candidate part text"
+        mock_cand = MagicMock()
+        mock_cand.finish_reason = "MAX_TOKENS"
+        mock_cand.content.parts = [mock_part]
+
+        mock_resp = MagicMock(spec=["candidates", "usage_metadata"])
+        mock_resp.candidates = [mock_cand]
+        mock_resp.usage_metadata = None
+        mock_client.generate_content.return_value = mock_resp
+
+        prov = GeminiProvider(client=mock_client)
+        resp = prov.generate(LLMRequest(prompt="Test"))
+        self.assertEqual(resp.text, "Candidate part text")
+        self.assertEqual(resp.finish_reason, "length")
+        self.assertIsNone(resp.usage)
+
+        # Subcase B: safety finish reason
+        mock_cand.finish_reason = "SAFETY"
+        resp_safety = prov.generate(LLMRequest(prompt="Test"))
+        self.assertEqual(resp_safety.finish_reason, "content_filter")
+
+    def test_gemini_error_handling_and_normalization(self):
+        """Verifies that all Google Gemini exceptions are mapped to normalized ProviderErrors."""
+        class PermissionDenied(Exception):
+            pass
+        class ResourceExhausted(Exception):
+            pass
+        class DeadlineExceeded(Exception):
+            pass
+        class NotFound(Exception):
+            pass
+        class Unavailable(Exception):
+            pass
+        class InvalidArgument(Exception):
+            pass
+
+        mock_client = MagicMock()
+        prov = GeminiProvider(client=mock_client)
+
+        error_matrix = [
+            (PermissionDenied("Permission denied on project"), AuthenticationError),
+            (Exception("401 Unauthorized API key not valid"), AuthenticationError),
+            (ResourceExhausted("Rate limit exceeded"), RateLimitError),
+            (Exception("429 Resource quota exhausted"), RateLimitError),
+            (DeadlineExceeded("Deadline exceeded"), TimeoutError),
+            (Exception("Request timed out waiting for response"), TimeoutError),
+            (NotFound("Resource not found"), ModelNotFoundError),
+            (Exception("404 Model gemini-2.5-flash is not found"), ModelNotFoundError),
+            (Unavailable("Service unavailable"), ProviderUnavailableError),
+            (ConnectionError("Connection to host failed"), ProviderUnavailableError),
+            (InvalidArgument("Invalid argument provided"), InvalidRequestError),
+            (ValueError("Unexpected format"), ProviderError),
+        ]
+
+        for exc, expected_type in error_matrix:
+            mock_client.generate_content.side_effect = exc
+            with self.assertRaises(expected_type):
+                prov.generate(LLMRequest(prompt="Hello"))
+
+        # Empty prompt error
+        mock_client.generate_content.side_effect = None
+        with self.assertRaises(InvalidRequestError):
+            prov.generate(LLMRequest(prompt=""))
+
+    def test_missing_api_key_raises_authentication_error(self):
+        """Verifies AuthenticationError when client is not injected and API key is absent."""
+        prov = GeminiProvider(config=ProviderConfig(provider="gemini", model="gemini-2.5-flash", api_key=None))
+        with patch.dict(os.environ, {"GEMINI_API_KEY": ""}, clear=True):
+            with self.assertRaises(AuthenticationError):
+                prov._get_client()
 
 
 # ==============================================================================

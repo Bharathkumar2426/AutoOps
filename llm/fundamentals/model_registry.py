@@ -8,7 +8,7 @@ Provides metadata registration, lookup, and inventory for major LLM providers:
 3. Representative Configurable Models:
    - OpenAI (GPT-4o, GPT-4o-mini)
    - Anthropic (Claude 3.5 Sonnet, Claude 3.5 Haiku)
-   - Google (Gemini 1.5 Pro, Gemini 1.5 Flash)
+   - Google (Gemini 2.5 Flash, Gemini 1.5 Pro, Gemini 1.5 Flash)
    - Meta (Llama 3.1 8B Instruct, Llama 3.1 70B Instruct)
    - Qwen (Qwen 2.5 Coder 32B Instruct)
 
@@ -155,6 +155,30 @@ class ModelRegistry:
                 description="Rapid response model for real-time alerting and incident tagging."
             ),
             # Google
+            ModelMetadata(
+                model_id="google/gemini-2-5-flash",
+                display_name="Gemini 2.5 Flash",
+                provider="Google",
+                model_family="Gemini-2.5",
+                model_type="multimodal",
+                context_window=1000000,
+                max_output_tokens=8192,
+                deployment_type="hosted_api",
+                capabilities=["chat", "code", "json", "tools", "long_context"],
+                description="High-speed, cost-efficient model optimized for developer workflows and high-frequency operations."
+            ),
+            ModelMetadata(
+                model_id="gemini-2.5-flash",
+                display_name="Gemini 2.5 Flash",
+                provider="Google",
+                model_family="Gemini-2.5",
+                model_type="multimodal",
+                context_window=1000000,
+                max_output_tokens=8192,
+                deployment_type="hosted_api",
+                capabilities=["chat", "code", "json", "tools", "long_context"],
+                description="High-speed, cost-efficient model optimized for developer workflows and high-frequency operations."
+            ),
             ModelMetadata(
                 model_id="google/gemini-1-5-pro",
                 display_name="Gemini 1.5 Pro",

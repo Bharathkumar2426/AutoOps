@@ -50,7 +50,7 @@ Subphase 6.2 extends AutoOps with a common provider abstraction, credential safe
           v                 v                     v                 v
 +------------------+ +------------------+ +-----------------+ +-------------------+
 |  OpenAIProvider  | |AnthropicProvider | | GeminiProvider  | |  OllamaProvider   |
-| (gpt-4o, mini)   | |(Claude 3.5 Son.) | |(Gemini 1.5 Pro) | |(llama3.1:8b etc.) |
+| (gpt-4o, mini)   | |(Claude 3.5 Son.) | |(Gemini 2.5 Fl.) | |(llama3.1:8b etc.) |
 +------------------+ +------------------+ +-----------------+ +-------------------+
 ```
 
@@ -92,7 +92,7 @@ pip install openai
 # Anthropic Claude (claude-3-5-sonnet, claude-3-5-haiku)
 pip install anthropic
 
-# Google Gemini (gemini-1.5-pro, gemini-1.5-flash)
+# Google Gemini (gemini-2.5-flash, gemini-1.5-pro)
 pip install google-genai
 
 # Local Ollama (llama3.1, mistral, qwen2.5-coder)
@@ -110,7 +110,7 @@ AutoOps resolves credentials automatically from environment variables:
 | :--- | :--- | :--- | :--- |
 | **OpenAI** | `OPENAI_API_KEY` | `gpt-4o-mini` | `https://api.openai.com/v1` |
 | **Anthropic** | `ANTHROPIC_API_KEY` | `claude-3-5-sonnet-20241022` | `https://api.anthropic.com` |
-| **Gemini** | `GEMINI_API_KEY` | `gemini-1.5-flash` | Cloud API |
+| **Gemini** | `GEMINI_API_KEY` | `gemini-2.5-flash` | Cloud API |
 | **Ollama** | *(None required)* | `llama3.1:8b` | `http://localhost:11434` |
 
 #### Safe Template `.env.example`:
