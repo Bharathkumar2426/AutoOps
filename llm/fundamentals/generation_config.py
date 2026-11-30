@@ -30,6 +30,8 @@ class GenerationConfig:
     stop_sequences: List[str] = field(default_factory=list)
     presence_penalty: float = 0.0
     frequency_penalty: float = 0.0
+    response_mime_type: Optional[str] = None
+    response_schema: Optional[Any] = None
 
     def __post_init__(self):
         self.validate()

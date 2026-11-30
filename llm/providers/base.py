@@ -106,24 +106,59 @@ class FinishReason(str, enum.Enum):
 
 
 @dataclass
+class ToolCall:
+    """
+    Normalized tool call request produced by an LLM.
+    """
+    name: str
+    arguments: Dict[str, Any] = field(default_factory=dict)
+    call_id: Optional[str] = None
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {
+            "name": self.name,
+            "arguments": dict(self.arguments),
+            "call_id": self.call_id,
+        }
+
+
+@dataclass
 class ChatMessage:
     """Standardized message format across chat completion APIs."""
     role: str
     content: str
     name: Optional[str] = None
+    tool_calls: Optional[List[ToolCall]] = None
+    tool_call_id: Optional[str] = None
 
-    def to_dict(self) -> Dict[str, str]:
-        res = {"role": self.role, "content": self.content}
+    def to_dict(self) -> Dict[str, Any]:
+        res: Dict[str, Any] = {"role": self.role, "content": self.content}
         if self.name:
             res["name"] = self.name
+        if self.tool_calls:
+            res["tool_calls"] = [tc.to_dict() if hasattr(tc, "to_dict") else tc for tc in self.tool_calls]
+        if self.tool_call_id:
+            res["tool_call_id"] = self.tool_call_id
         return res
 
     @classmethod
     def from_dict(cls, data: Dict[str, Any]) -> "ChatMessage":
+        tcs = None
+        if "tool_calls" in data and data["tool_calls"]:
+            tcs = [
+                tc if isinstance(tc, ToolCall) else ToolCall(
+                    name=tc.get("name", ""),
+                    arguments=tc.get("arguments", {}),
+                    call_id=tc.get("call_id"),
+                )
+                for tc in data["tool_calls"]
+            ]
         return cls(
             role=data.get("role", "user"),
             content=data.get("content", ""),
-            name=data.get("name")
+            name=data.get("name"),
+            tool_calls=tcs,
+            tool_call_id=data.get("tool_call_id"),
         )
 
 
@@ -153,10 +188,12 @@ class LLMRequest:
     Accepts either a single text prompt or a list of ChatMessage/dict objects.
     """
     prompt: Optional[str] = None
-    messages: Optional[List[Union[ChatMessage, Dict[str, str]]]] = None
+    messages: Optional[List[Union[ChatMessage, Dict[str, Any]]]] = None
     model: Optional[str] = None
     config: Optional[Any] = None  # GenerationConfig or dict
     timeout: Optional[float] = None
+    tools: Optional[List[Dict[str, Any]]] = None
+    tool_choice: Optional[Union[str, Dict[str, Any]]] = None
     metadata: Dict[str, Any] = field(default_factory=dict)
 
     def get_messages(self) -> List[ChatMessage]:
@@ -194,8 +231,14 @@ class LLMResponse:
     usage: Optional[UsageInfo] = None
     finish_reason: Optional[str] = None
     latency_seconds: Optional[float] = None
+    tool_calls: Optional[List[ToolCall]] = None
     metadata: Dict[str, Any] = field(default_factory=dict)
     raw_response: Optional[Any] = None
+
+    @property
+    def has_tool_calls(self) -> bool:
+        """Returns True if the response contains one or more tool calls."""
+        return bool(self.tool_calls)
 
     def to_dict(self) -> Dict[str, Any]:
         return {
@@ -205,6 +248,7 @@ class LLMResponse:
             "usage": self.usage.to_dict() if self.usage else None,
             "finish_reason": self.finish_reason,
             "latency_seconds": self.latency_seconds,
+            "tool_calls": [tc.to_dict() if hasattr(tc, "to_dict") else tc for tc in self.tool_calls] if self.tool_calls else None,
             "metadata": self.metadata
         }
 

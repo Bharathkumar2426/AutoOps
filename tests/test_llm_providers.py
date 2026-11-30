@@ -544,6 +544,78 @@ class TestGeminiProvider(unittest.TestCase):
             with self.assertRaises(AuthenticationError):
                 prov._get_client()
 
+    def test_gemini_client_api_version_configuration(self):
+        """Verifies Gemini client defaults to v1beta and respects custom API version configuration."""
+        # 1. Default API version is v1beta
+        self.assertEqual(GeminiProvider.DEFAULT_API_VERSION, "v1beta")
+        prov_default = GeminiProvider()
+        self.assertEqual(prov_default.api_version, "v1beta")
+
+        # 2. Custom API version via extra_settings
+        prov_custom = GeminiProvider(
+            config=ProviderConfig(
+                provider="gemini",
+                model="gemini-2.5-flash",
+                extra_settings={"api_version": "v1"}
+            )
+        )
+        self.assertEqual(prov_custom.api_version, "v1")
+
+        # 3. Direct constructor api_version parameter
+        prov_direct = GeminiProvider(api_version="v1beta")
+        self.assertEqual(prov_direct.api_version, "v1beta")
+
+        # 4. Verify genai.Client initialization receives http_options with api_version
+        with patch("google.genai.Client") as mock_client_cls:
+            prov = GeminiProvider(
+                config=ProviderConfig(provider="gemini", model="gemini-2.5-flash", api_key="test-api-key")
+            )
+            client = prov._get_client()
+            mock_client_cls.assert_called_once_with(
+                api_key="test-api-key",
+                http_options={"api_version": "v1beta"}
+            )
+
+    def test_gemini_preserves_system_instruction_and_structured_json_config(self):
+        """Verifies that system instructions, response_mime_type, and response_schema are passed to client config."""
+        mock_client = MagicMock(spec=["models"])
+        mock_resp = MagicMock()
+        mock_resp.text = '{"status": "ok"}'
+        mock_client.models.generate_content.return_value = mock_resp
+
+        prov = GeminiProvider(client=mock_client)
+
+        from pydantic import BaseModel
+        class SamplePlan(BaseModel):
+            status: str
+
+        req = LLMRequest(
+            prompt="User prompt",
+            messages=[
+                ChatMessage(role="system", content="System instruction prompt"),
+                ChatMessage(role="user", content="User prompt"),
+            ],
+            config=GenerationConfig(
+                response_mime_type="application/json",
+                response_schema=SamplePlan,
+            ),
+            metadata={
+                "system_instruction": "System instruction prompt",
+                "response_mime_type": "application/json",
+                "response_schema": SamplePlan,
+            }
+        )
+
+        resp = prov.generate(req)
+        self.assertEqual(resp.text, '{"status": "ok"}')
+
+        mock_client.models.generate_content.assert_called_once()
+        call_kwargs = mock_client.models.generate_content.call_args[1]
+        cfg = call_kwargs["config"]
+        self.assertEqual(cfg["system_instruction"], "System instruction prompt")
+        self.assertEqual(cfg["response_mime_type"], "application/json")
+        self.assertEqual(cfg["response_schema"], SamplePlan)
+
 
 # ==============================================================================
 # 6. Test Ollama Local Provider
