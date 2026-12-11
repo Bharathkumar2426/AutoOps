@@ -161,10 +161,28 @@ python evaluation_optimization/diagnose_models.py
 
 ## 🧪 Testing
 
-Run the full automated test suite (54 unit and integration tests):
+### Backend (Phases 1–11.4)
 ```bash
-pytest -v
+py -3.12 -m pytest tests/ -q
 ```
+Includes unit, integration, security hardening (`tests/test_security_reliability_hardening.py`), RAG evaluation (`tests/test_ai_evaluation_framework.py`), agent evaluation (`tests/test_agent_evaluation.py`), and 16-step end-to-end engineering workflow (`tests/test_e2e_engineering_workflow.py`) tests.
+
+### Frontend (`frontend/`)
+```bash
+cd frontend
+npm install
+npm run lint
+npm run typecheck
+npm run test
+npm run build
+```
+
+### Phase 11–13 Evaluation, Deployment & Integration Documentation
+- [GITHUB_INTEGRATION.md](GITHUB_INTEGRATION.md)
+- [DEPLOYMENT_PREPARATION.md](DEPLOYMENT_PREPARATION.md)
+- [PHASE_11_4_E2E_REPORT.md](PHASE_11_4_E2E_REPORT.md)
+- [PHASE_11_RELEASE_READINESS.md](PHASE_11_RELEASE_READINESS.md)
+- [reports/phase_11_3_security_reliability_report.md](reports/phase_11_3_security_reliability_report.md)
 
 ---
 

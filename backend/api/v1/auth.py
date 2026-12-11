@@ -3,11 +3,14 @@
 AutoOps AI - Phase 9: System Integration & Web Platform (Subphase 9.3)
 """
 
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, Request, status
+from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 
+from ...config import BackendSettings
 from ...db.exceptions import DuplicateEntityError, PersistenceValidationError
 from ...db.models import User
 from ...db.services.auth_service import AuthService
+from ...dependencies import get_app_settings
 from ...schemas.auth import (
     LoginRequest,
     LogoutRequest,
@@ -19,6 +22,9 @@ from ...schemas.auth import (
 )
 from ...security.dependencies import get_auth_service, get_current_user
 from ...security.exceptions import AuthenticationError, AuthorizationError, PasswordPolicyError
+from ...security.tokens import decode_access_token, revoke_access_token
+
+_bearer_scheme = HTTPBearer(auto_error=False)
 
 router = APIRouter(prefix="/auth")
 
@@ -56,13 +62,30 @@ def register(
 )
 def login(
     payload: LoginRequest,
+    request: Request,
     auth_service: AuthService = Depends(get_auth_service),
 ) -> TokenPairResponse:
+    tracker = getattr(request.app.state, "login_tracker", None)
+    client_ip = request.client.host if request.client else "unknown"
+    norm_email = payload.email.strip().lower() if isinstance(payload.email, str) else ""
+    attempt_key = f"{norm_email}:{client_ip}"
+
+    if tracker is not None:
+        locked, retry_after = tracker.is_locked(attempt_key)
+        if locked:
+            raise HTTPException(
+                status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+                detail="Too many failed login attempts. Please retry later.",
+                headers={"Retry-After": str(retry_after)},
+            )
+
     try:
         user, access_token, refresh_token, expires_in = auth_service.login(
             email=payload.email,
             password=payload.password,
         )
+        if tracker is not None:
+            tracker.record_success(attempt_key)
         return TokenPairResponse(
             access_token=access_token,
             refresh_token=refresh_token,
@@ -71,6 +94,14 @@ def login(
             user=UserResponse.model_validate(user),
         )
     except AuthenticationError as exc:
+        if tracker is not None:
+            locked, retry_after = tracker.record_failure(attempt_key)
+            if locked:
+                raise HTTPException(
+                    status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+                    detail="Too many failed login attempts. Please retry later.",
+                    headers={"Retry-After": str(retry_after)},
+                ) from exc
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail=str(exc),
@@ -117,12 +148,20 @@ def refresh_tokens(
 )
 def logout(
     payload: LogoutRequest | None = None,
+    credentials: HTTPAuthorizationCredentials | None = Depends(_bearer_scheme),
     current_user: User = Depends(get_current_user),
     auth_service: AuthService = Depends(get_auth_service),
+    settings: BackendSettings = Depends(get_app_settings),
 ) -> LogoutResponse:
     try:
         raw_token = payload.refresh_token if payload is not None else None
         auth_service.logout(user=current_user, raw_refresh_token=raw_token)
+        if credentials is not None and credentials.credentials:
+            try:
+                claims = decode_access_token(credentials.credentials, settings)
+                revoke_access_token(claims.get("jti", ""), claims.get("exp"))
+            except Exception:
+                pass
         return LogoutResponse(message="Logged out successfully.")
     except AuthorizationError as exc:
         raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail=str(exc)) from exc

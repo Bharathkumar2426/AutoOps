@@ -134,6 +134,24 @@ class AgentRunResponse(BaseModel):
     completed_at: Optional[datetime] = None
     error_info: Optional[str] = None
     created_at: datetime
+
+
+class AgentEvaluationDatasetSummaryResponse(BaseModel):
+    dataset_id: str
+    version: str
+    description: str
+    total_scenarios: int
+    categories: Dict[str, int]
+
+
+class AgentEvaluationRunCreateRequest(BaseModel):
+    dataset_id: str = Field(default="autoops-agent-benchmark-v1", min_length=1, max_length=128)
+    execution_mode: str = Field(default="mock", pattern="^(mock|simulated|live_provider)$")
+    provider_name: Optional[str] = Field(default=None, max_length=64)
+    model_name: Optional[str] = Field(default=None, max_length=128)
+    max_tool_executions_per_run: int = Field(default=10, ge=1, le=50)
+    max_retries: int = Field(default=2, ge=0, le=5)
+    thresholds: Optional[Dict[str, float]] = None
     updated_at: datetime
 
 
@@ -202,3 +220,67 @@ class AuditEventResponse(BaseModel):
     resource_id: str
     event_details: Dict[str, Any]
     timestamp: datetime
+
+
+# ============================================================================
+# AI & RAG Evaluation (Phase 11.1)
+# ============================================================================
+
+class EvaluationDatasetSummaryResponse(BaseModel):
+    dataset_id: str
+    version: str
+    name: str
+    description: str
+    document_count: int
+    case_count: int
+
+
+class EvaluationRunCreateRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    dataset_id: str = Field(default="autoops-benchmark-v1", min_length=1, max_length=120)
+    strategy: str = Field(default="hybrid", pattern="^(hybrid|semantic|keyword)$")
+    top_k: int = Field(default=3, ge=1, le=20)
+    execution_mode: str = Field(default="mock", pattern="^(mock|simulated|live_provider)$")
+    provider: str = Field(default="mock", min_length=1, max_length=100)
+    model: Optional[str] = Field(default=None, max_length=150)
+    thresholds: Optional[Dict[str, float]] = None
+
+
+class EvaluationRunResponse(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: str
+    project_id: str
+    created_by_user_id: str
+    dataset_id: str
+    dataset_version: str
+    execution_mode: str
+    is_simulated: bool
+    provider_name: str
+    model_name: str
+    status: str
+    passed: bool
+    config_json: Dict[str, Any]
+    aggregate_metrics: Dict[str, Any]
+    report_json: Dict[str, Any]
+    error_info: Optional[str] = None
+    created_at: datetime
+
+
+class AgentEvaluationDatasetSummaryResponse(BaseModel):
+    dataset_id: str
+    version: str
+    description: str
+    total_scenarios: int
+    categories: Dict[str, int]
+
+
+class AgentEvaluationRunCreateRequest(BaseModel):
+    dataset_id: str = Field(default="autoops-agent-benchmark-v1", min_length=1, max_length=128)
+    execution_mode: str = Field(default="mock", pattern="^(mock|simulated|live_provider)$")
+    provider_name: Optional[str] = Field(default=None, max_length=64)
+    model_name: Optional[str] = Field(default=None, max_length=128)
+    max_tool_executions_per_run: int = Field(default=10, ge=1, le=50)
+    max_retries: int = Field(default=2, ge=0, le=5)
+    thresholds: Optional[Dict[str, float]] = None

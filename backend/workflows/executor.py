@@ -42,6 +42,11 @@ class InvestigationExecutor:
         self._lock = threading.Lock()
         self._active_task_ids: Set[str] = set()
         self._futures: Dict[str, Future] = {}
+        self._is_shutdown = False
+
+    @property
+    def is_shutdown(self) -> bool:
+        return self._is_shutdown
 
     def submit_investigation(
         self,
@@ -61,6 +66,8 @@ class InvestigationExecutor:
         task = authz.verify_task_access(user, task_id, Permission.AGENT_RUN_EXECUTE)
 
         with self._lock:
+            if self._is_shutdown:
+                raise RuntimeError("InvestigationExecutor is shutting down; new tasks cannot be queued.")
             if task.id in self._active_task_ids:
                 raise DuplicateInvestigationError(
                     f"An investigation is already active for task '{task.id}'."
@@ -221,4 +228,6 @@ class InvestigationExecutor:
             fut.result(timeout=timeout)
 
     def shutdown(self, wait: bool = True) -> None:
+        with self._lock:
+            self._is_shutdown = True
         self._pool.shutdown(wait=wait)

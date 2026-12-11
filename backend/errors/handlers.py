@@ -48,10 +48,12 @@ async def http_exception_handler(request: Request, exc: StarletteHTTPException) 
             timestamp=time.time(),
         )
     )
+    response_headers = dict(exc.headers or {})
+    response_headers["X-Request-ID"] = req_id
     return JSONResponse(
         status_code=exc.status_code,
         content=error_payload.model_dump(),
-        headers={"X-Request-ID": req_id},
+        headers=response_headers,
     )
 
 

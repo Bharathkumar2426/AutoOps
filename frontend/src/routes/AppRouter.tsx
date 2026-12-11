@@ -48,6 +48,12 @@ const ApprovalDetailPage = React.lazy(() =>
 const AuditTrailPage = React.lazy(() =>
   import('@/pages/AuditTrailPage').then((m) => ({ default: m.AuditTrailPage })),
 );
+const EvaluationsPage = React.lazy(() =>
+  import('@/pages/EvaluationsPage').then((m) => ({ default: m.EvaluationsPage })),
+);
+const EvaluationDetailPage = React.lazy(() =>
+  import('@/pages/EvaluationDetailPage').then((m) => ({ default: m.EvaluationDetailPage })),
+);
 const SettingsPage = React.lazy(() =>
   import('@/pages/SettingsPage').then((m) => ({ default: m.SettingsPage })),
 );
@@ -79,6 +85,8 @@ export function AppRouter() {
             <Route path="/reports/:reportId" element={<ReportDetailPage />} />
             <Route path="/approvals" element={<ApprovalsPage />} />
             <Route path="/approvals/:approvalId" element={<ApprovalDetailPage />} />
+            <Route path="/evaluations" element={<EvaluationsPage />} />
+            <Route path="/evaluations/:evaluationId" element={<EvaluationDetailPage />} />
             <Route path="/audit" element={<AuditTrailPage />} />
             <Route path="/settings" element={<SettingsPage />} />
             <Route path="/unauthorized" element={<UnauthorizedPage />} />

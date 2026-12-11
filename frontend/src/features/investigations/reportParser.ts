@@ -29,6 +29,42 @@ export interface ParticipatingAgentInfo {
   capabilities?: string[];
 }
 
+export interface AutonomousHypothesis {
+  hypothesis_id: string;
+  title: string;
+  category: string;
+  classification: string;
+  confidence: number;
+  confidence_explanation: string;
+  supporting_evidence: string[];
+  contradicting_evidence: string[];
+}
+
+export interface AutonomousTimelineEvent {
+  timestamp: string;
+  source: string;
+  event_type: string;
+  severity: string;
+  summary: string;
+  reference: string;
+}
+
+export interface AutonomousRecommendation {
+  priority: string;
+  action: string;
+  rationale: string;
+  safety_classification: string;
+}
+
+export interface AutonomousRCAData {
+  correlation_note: string;
+  timeline: AutonomousTimelineEvent[];
+  ranked_hypotheses: AutonomousHypothesis[];
+  prioritized_recommendations: AutonomousRecommendation[];
+  missing_evidence: string[];
+  unresolved_questions: string[];
+}
+
 export interface ParsedReportData {
   taskDescription: string | null;
   ragFindings: RagFindingItem[];
@@ -50,6 +86,7 @@ export interface ParsedReportData {
     subtasks_total?: number;
     evidence_chunks_retrieved?: number;
   } | null;
+  autonomousRca: AutonomousRCAData | null;
 }
 
 /**
@@ -157,5 +194,9 @@ export function parseInvestigationReport(report: InvestigationReportResponse): P
               : undefined,
         }
       : null,
+    autonomousRca:
+      meta.autonomous_rca && typeof meta.autonomous_rca === 'object'
+        ? (meta.autonomous_rca as AutonomousRCAData)
+        : null,
   };
 }

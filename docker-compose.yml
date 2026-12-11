@@ -1,0 +1,67 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-autoops}
+      POSTGRES_USER: ${POSTGRES_USER:-autoops}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set}
+    volumes:
+      - autoops_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-autoops} -d ${POSTGRES_DB:-autoops}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      AUTOOPS_ENV: ${AUTOOPS_ENV:-production}
+      AUTOOPS_HOST: 0.0.0.0
+      AUTOOPS_PORT: 8000
+      AUTOOPS_DEBUG: ${AUTOOPS_DEBUG:-false}
+      AUTOOPS_DOCS_ENABLED: ${AUTOOPS_DOCS_ENABLED:-false}
+      AUTOOPS_LOG_LEVEL: ${AUTOOPS_LOG_LEVEL:-INFO}
+      AUTOOPS_JWT_SECRET_KEY: ${AUTOOPS_JWT_SECRET_KEY:?AUTOOPS_JWT_SECRET_KEY must be set (>=32 chars)}
+      AUTOOPS_ENCRYPTION_KEY: ${AUTOOPS_ENCRYPTION_KEY:-}
+      AUTOOPS_RAG_INDEX_ROOT: /app/workspaces/.rag_indexes
+      AUTOOPS_CORS_ORIGINS: ${AUTOOPS_CORS_ORIGINS:-http://localhost,http://127.0.0.1}
+      AUTOOPS_MONITORING_ENABLED: ${AUTOOPS_MONITORING_ENABLED:-true}
+      AUTOOPS_MONITORING_INTERVAL_SECONDS: ${AUTOOPS_MONITORING_INTERVAL_SECONDS:-30}
+      AUTOOPS_LLM_PROVIDER: ${AUTOOPS_LLM_PROVIDER:-mock}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER:-autoops}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-autoops}
+    volumes:
+      - autoops_workspaces:/app/workspaces
+    ports:
+      - "127.0.0.1:8000:8000"
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8000/api/v1/ready"]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+        - "127.0.0.1:80:80"
+
+volumes:
+  autoops_pgdata:
+  autoops_workspaces:

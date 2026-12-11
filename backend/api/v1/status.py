@@ -28,6 +28,20 @@ COMPLETED_PHASES = [
     "9.2",
     "9.3",
     "9.4",
+    "11.1",
+    "11.2",
+    "11.3",
+    "11.4",
+    "12.2",
+    "12.3",
+    "12.4",
+    "13.1",
+    "13.2",
+    "13.3",
+    "13.4",
+    "13.5",
+    "13.6",
+    "13.7",
 ]
 
 
@@ -112,6 +126,15 @@ def _build_subsystems_status(settings: BackendSettings) -> Dict[str, SubsystemSt
                 "multi_agent_orchestration": True,
                 "approval_gated_patching": True,
                 "rollback_supported": True,
+            },
+        ),
+        "evaluation": SubsystemStatus(
+            name="AI & RAG Evaluation Framework",
+            status="operational",
+            details={
+                "retrieval_metrics": ["precision", "recall", "mrr", "ndcg_at_k"],
+                "answer_metrics": ["factual_correctness", "evidence_grounding", "hallucination_rate"],
+                "benchmark_datasets": ["autoops-benchmark-v1"],
             },
         ),
     }

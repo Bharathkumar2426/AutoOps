@@ -10,6 +10,7 @@ from .task_repo import TaskRepository
 from .agent_run_repo import AgentRunRepository
 from .approval_repo import ApprovalRepository
 from .audit_repo import AuditRepository
+from .evaluation_repo import EvaluationRunRepository
 from .report_repo import ReportRepository
 
 __all__ = [
@@ -23,5 +24,6 @@ __all__ = [
     "AgentRunRepository",
     "ApprovalRepository",
     "AuditRepository",
+    "EvaluationRunRepository",
     "ReportRepository",
 ]

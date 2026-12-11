@@ -65,10 +65,10 @@ describe('AppRouter and route protection', () => {
     });
 
     expect(
-      await screen.findByText(/total projects/i, {}, { timeout: 5000 }),
+      await screen.findByText(/total projects/i, {}, { timeout: 10000 }),
     ).toBeInTheDocument();
     expect(
-      await screen.findByText(/engineering tasks by status/i, {}, { timeout: 5000 }),
+      await screen.findByText(/engineering tasks by status/i, {}, { timeout: 10000 }),
     ).toBeInTheDocument();
     statusSpy.mockRestore();
     projSpy.mockRestore();

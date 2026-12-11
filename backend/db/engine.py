@@ -10,7 +10,7 @@ Provides:
 
 from contextlib import contextmanager
 import logging
-from typing import Generator, Optional
+from typing import Any, Dict, Generator, Optional
 
 from sqlalchemy import create_engine, event, text
 from sqlalchemy.engine import Engine
@@ -42,6 +42,8 @@ def create_db_engine(
     echo: bool = False,
     pool_size: int = 5,
     max_overflow: int = 10,
+    pool_timeout: int = 30,
+    pool_recycle: int = 1800,
 ) -> Engine:
     """
     Creates a configured SQLAlchemy Engine supporting SQLite (dev/test) and PostgreSQL (prod).
@@ -55,7 +57,7 @@ def create_db_engine(
     if _is_sqlite_url(database_url):
         connect_args = {"check_same_thread": False}
         is_memory = ":memory:" in database_url or database_url.rstrip("/") == "sqlite://"
-        engine_kwargs = {
+        engine_kwargs: Dict[str, Any] = {
             "echo": echo,
             "connect_args": connect_args,
             "future": True,
@@ -73,6 +75,8 @@ def create_db_engine(
         echo=echo,
         pool_size=pool_size,
         max_overflow=max_overflow,
+        pool_timeout=pool_timeout,
+        pool_recycle=pool_recycle,
         pool_pre_ping=True,
         future=True,
     )
@@ -92,6 +96,8 @@ class DatabaseManager:
         echo: bool = False,
         pool_size: int = 5,
         max_overflow: int = 10,
+        pool_timeout: int = 30,
+        pool_recycle: int = 1800,
     ) -> None:
         self.database_url = database_url
         self.engine: Engine = create_db_engine(
@@ -99,6 +105,8 @@ class DatabaseManager:
             echo=echo,
             pool_size=pool_size,
             max_overflow=max_overflow,
+            pool_timeout=pool_timeout,
+            pool_recycle=pool_recycle,
         )
         self.session_factory = sessionmaker(
             bind=self.engine,

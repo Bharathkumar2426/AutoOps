@@ -6,6 +6,8 @@ AutoOps AI - Phase 9: System Integration & Web Platform (Subphase 9.3)
 from datetime import datetime, timedelta, timezone
 import hashlib
 import secrets
+import threading
+import time
 from typing import Any, Dict, Optional
 import uuid
 
@@ -15,6 +17,46 @@ from ..config import BackendSettings
 from .exceptions import TokenValidationError
 
 _ALLOWED_ALGORITHMS = {"HS256", "HS384", "HS512"}
+
+# Thread-safe in-process revocation store for short-lived access token JTIs.
+# Note: in multi-process deployments, share this via a central store; single-process
+# revocation ensures immediate logout invalidation for the active instance.
+_REVOKED_JTI_LOCK = threading.Lock()
+_REVOKED_JTIS: Dict[str, float] = {}
+
+
+def revoke_access_token(jti: str, exp_timestamp: Optional[float] = None) -> None:
+    """Marks an access token JTI as revoked until its natural expiry."""
+    if not jti:
+        return
+    now = time.time()
+    expiry = float(exp_timestamp) if exp_timestamp is not None else now + 3600.0
+    with _REVOKED_JTI_LOCK:
+        expired = [k for k, v in _REVOKED_JTIS.items() if v <= now]
+        for k in expired:
+            del _REVOKED_JTIS[k]
+        _REVOKED_JTIS[jti] = expiry
+
+
+def is_access_token_revoked(jti: Optional[str]) -> bool:
+    """Checks whether an access token JTI has been revoked."""
+    if not jti:
+        return False
+    now = time.time()
+    with _REVOKED_JTI_LOCK:
+        exp = _REVOKED_JTIS.get(jti)
+        if exp is None:
+            return False
+        if exp <= now:
+            del _REVOKED_JTIS[jti]
+            return False
+        return True
+
+
+def clear_revoked_access_tokens() -> None:
+    """Clears the in-memory access token revocation store (for tests)."""
+    with _REVOKED_JTI_LOCK:
+        _REVOKED_JTIS.clear()
 
 
 def create_access_token(
@@ -88,6 +130,9 @@ def decode_access_token(token: str, settings: BackendSettings) -> Dict[str, Any]
 
     if payload.get("type") != "access" or not payload.get("sub"):
         raise TokenValidationError("Invalid token claims.")
+
+    if is_access_token_revoked(payload.get("jti")):
+        raise TokenValidationError("Authentication token has been revoked.")
 
     return payload
 

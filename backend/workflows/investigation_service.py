@@ -27,6 +27,11 @@ from rag.retrieval.service import RetrievalService
 from ..config import BackendSettings
 from ..db.models import AgentRun, ApprovalRequest, EngineeringTask, InvestigationReport, Workspace
 from ..db.services.platform_service import EngineeringPersistenceService
+from .autonomous_rca_service import AutonomousRCAService
+from .github_ingestion_service import GitHubRepositoryService
+from .intelligence_service import OperationalIntelligenceService
+from .log_intelligence_service import LogIntelligenceService
+from .website_analysis_service import WebsiteAnalysisService
 
 logger = logging.getLogger(__name__)
 
@@ -72,12 +77,66 @@ class InvestigationOrchestrationService:
         evidence_refs: List[str] = []
         rag_summary: Optional[str] = None
 
+        query_text = f"{task.title}. {task.description or ''}".strip()
+        gh_items, gh_summary = GitHubRepositoryService(
+            session=self.session,
+            settings=self.settings,
+        ).retrieve_project_repository_context(
+            project_id=task.project_id,
+            query=query_text,
+            top_k=5,
+        )
+        for item in gh_items:
+            evidence_items.append(item)
+            ref = f"{item['repository']}@{item['branch']}:{item['source_file']}#{item['chunk_id']}"
+            if ref not in evidence_refs:
+                evidence_refs.append(ref)
+        if gh_summary:
+            rag_summary = gh_summary
+
+        web_items, web_summary = WebsiteAnalysisService(
+            session=self.session,
+            settings=self.settings,
+        ).retrieve_project_website_context(
+            project_id=task.project_id,
+            query=query_text,
+            top_k=5,
+        )
+        for item in web_items:
+            evidence_items.append(item)
+            ref = f"website:{item['page_url']}#{item['chunk_id']}"
+            if ref not in evidence_refs:
+                evidence_refs.append(ref)
+        if web_summary:
+            rag_summary = f"{rag_summary}\n{web_summary}" if rag_summary else web_summary
+
+        lp_items, lp_summary = LogIntelligenceService(
+            session=self.session,
+            settings=self.settings,
+        ).retrieve_project_log_and_perf_context(
+            project_id=task.project_id,
+            query=query_text,
+            top_k=5,
+        )
+        for item in lp_items:
+            evidence_items.append(item)
+            ref = (
+                f"log:{item['log_id']}"
+                if item.get("source_type") == "log_intelligence"
+                else f"perf:{item.get('test_id')}"
+            )
+            if ref not in evidence_refs:
+                evidence_refs.append(ref)
+        if lp_summary:
+            rag_summary = f"{rag_summary}\n{lp_summary}" if rag_summary else lp_summary
+
         root_path = (workspace.configuration or {}).get("root_path") if workspace else None
         if not root_path or not isinstance(root_path, str) or not os.path.isdir(root_path):
-            limitations.append(
-                "No accessible local workspace directory is configured for this task; "
-                "repository source files and logs were not scanned."
-            )
+            if not evidence_items:
+                limitations.append(
+                    "No accessible local workspace directory or indexed GitHub repository is configured for this task; "
+                    "source files and logs were not scanned."
+                )
             return evidence_items, evidence_refs, limitations, rag_summary
 
         # Enforce Phase 8.4 AuthorizedWorkspace boundary validation
@@ -232,6 +291,37 @@ class InvestigationOrchestrationService:
             "participating_agents": orch_report.participating_agents if orch_report else [],
         }
 
+        try:
+            ml_nlp_intelligence = OperationalIntelligenceService().enrich_investigation_context(
+                task_title=task.title,
+                task_description=task.description or "",
+                evidence_items=evidence_items,
+            )
+        except Exception as exc:
+            ml_nlp_intelligence = {
+                "status": "unavailable",
+                "error": f"Operational intelligence unavailable: {type(exc).__name__}",
+            }
+
+        try:
+            autonomous_rca = AutonomousRCAService(self.session).analyze(
+                project_id=task.project_id,
+                task_title=task.title,
+                task_description=task.description or "",
+                rag_evidence=evidence_items,
+                limitations=limitations,
+            )
+        except Exception as exc:
+            autonomous_rca = {
+                "correlation_note": "Autonomous RCA encountered a partial failure.",
+                "ranked_hypotheses": [],
+                "timeline": [],
+                "missing_evidence": limitations,
+                "unresolved_questions": [f"Autonomous RCA unavailable: {type(exc).__name__}"],
+                "prioritized_recommendations": [],
+                "unavailable_sources": [type(exc).__name__],
+            }
+
         report = self.persistence.reports.create(
             project_id=task.project_id,
             task_id=task.id,
@@ -250,6 +340,8 @@ class InvestigationOrchestrationService:
                 "limitations": limitations,
                 "provider_info": provider_info,
                 "execution_metadata": exec_metadata,
+                "ml_nlp_intelligence": ml_nlp_intelligence,
+                "autonomous_rca": autonomous_rca,
             },
         )
 

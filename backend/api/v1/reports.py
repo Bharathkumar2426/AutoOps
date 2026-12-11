@@ -3,7 +3,7 @@
 AutoOps AI - Phase 9: System Integration & Web Platform (Subphase 9.4)
 """
 
-from typing import List, Optional
+from typing import Any, Dict, List, Optional
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 from sqlalchemy import select
 from sqlalchemy.orm import Session
@@ -17,8 +17,45 @@ from ...schemas.workflow import InvestigationReportResponse
 from ...security.dependencies import get_authorization_service, get_current_user
 from ...security.exceptions import AuthorizationError
 from ...security.rbac import Permission
+from ...workflows.autonomous_rca_service import AutonomousRCAService
 
 router = APIRouter()
+
+
+@router.get(
+    "/projects/{project_id}/investigations/autonomous-summary",
+    status_code=status.HTTP_200_OK,
+    summary="Get Project Autonomous RCA & Latest Investigation Summary",
+)
+def get_project_autonomous_rca_summary(
+    project_id: str,
+    current_user: User = Depends(get_current_user),
+    authz: AuthorizationService = Depends(get_authorization_service),
+    db: Session = Depends(get_db),
+) -> Dict[str, Any]:
+    try:
+        authz.verify_project_access(current_user, project_id, Permission.REPORT_VIEW)
+        latest_report = db.scalars(
+            select(InvestigationReport)
+            .where(InvestigationReport.project_id == project_id)
+            .order_by(InvestigationReport.created_at.desc())
+            .limit(1)
+        ).first()
+        rca = AutonomousRCAService(db).analyze(
+            project_id=project_id,
+            task_title="Project-wide autonomous diagnostic scan",
+            task_description="Correlating logs, monitoring incidents, performance runs, and indexed evidence.",
+            rag_evidence=[],
+            limitations=[],
+        )
+        return {
+            "project_id": project_id,
+            "latest_report_id": latest_report.id if latest_report else None,
+            "latest_report_title": latest_report.title if latest_report else None,
+            "autonomous_rca": rca,
+        }
+    except AuthorizationError as exc:
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail=str(exc)) from exc
 
 
 @router.get(

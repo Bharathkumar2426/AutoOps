@@ -170,6 +170,29 @@ class ControlledCommandRunner:
                         "Direct inline script execution (python -c) is forbidden in controlled command runner."
                     )
 
+    _SENSITIVE_ENV_SUBSTRINGS = (
+        "SECRET",
+        "API_KEY",
+        "TOKEN",
+        "PASSWORD",
+        "CREDENTIAL",
+        "PRIVATE_KEY",
+        "DATABASE_URL",
+        "AUTH",
+    )
+
+    @classmethod
+    def _build_isolated_env(cls) -> Dict[str, str]:
+        """Builds a sanitized child environment removing credentials and API keys."""
+        safe_env: Dict[str, str] = {}
+        for k, v in os.environ.items():
+            upper = k.upper()
+            if any(sub in upper for sub in cls._SENSITIVE_ENV_SUBSTRINGS):
+                continue
+            safe_env[k] = v
+        safe_env["PYTHONNOUSERSITE"] = "1"
+        return safe_env
+
     def run_command(
         self,
         command: Union[List[str], str],
@@ -222,11 +245,12 @@ class ControlledCommandRunner:
                 details={"command": cmd_args, "cwd": self.workspace.root_path},
             )
 
-        # 3. Execution (shell=False)
+        # 3. Execution (shell=False, isolated environment stripping secrets)
         try:
             proc = subprocess.run(
                 cmd_args,
                 cwd=self.workspace.root_path,
+                env=self._build_isolated_env(),
                 stdout=subprocess.PIPE,
                 stderr=subprocess.PIPE,
                 shell=False,

@@ -12,6 +12,7 @@ Provides:
 from typing import List, Dict, Any, Optional, Tuple, Set
 import hashlib
 
+from agents.safety.prompt_guard import sanitize_untrusted_text
 from rag.retrieval.models import RetrievalResult
 
 
@@ -48,6 +49,7 @@ class ContextBuilder:
         self.max_chunks = max_chunks
         self.include_scores = include_scores
         self.security_preamble = security_preamble or self.DEFAULT_SECURITY_PREAMBLE
+        self.last_injection_warnings: List[Dict[str, Any]] = []
 
     def build_context(
         self,
@@ -64,8 +66,10 @@ class ContextBuilder:
             - used_chunk_ids: List of chunk IDs included in the context.
         """
         if not candidates:
+            self.last_injection_warnings = []
             return "No relevant documents or evidence were found in the knowledge base.", [], []
 
+        self.last_injection_warnings = []
         char_limit = max_chars or self.max_context_chars
         used_sources: List[str] = []
         used_chunk_ids: List[str] = []
@@ -82,8 +86,17 @@ class ContextBuilder:
             if chunk_count >= self.max_chunks:
                 break
 
-            # Deduplicate identical text
-            norm_text = cand.text.strip()
+            # Sanitize untrusted retrieved content (secret redaction + tag breakout neutralization)
+            scan = sanitize_untrusted_text(cand.text.strip(), neutralize_delimiters=True)
+            if scan.injection_detected or scan.secret_redacted:
+                self.last_injection_warnings.append({
+                    "chunk_id": cand.chunk_id,
+                    "source_path": cand.source_path,
+                    "injection_detected": scan.injection_detected,
+                    "matched_categories": scan.matched_categories,
+                    "secret_redacted": scan.secret_redacted,
+                })
+            norm_text = scan.sanitized_text
             text_hash = hashlib.sha256(norm_text.encode("utf-8")).hexdigest()
             if text_hash in seen_texts:
                 continue

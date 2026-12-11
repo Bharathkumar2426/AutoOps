@@ -7,7 +7,13 @@ import { Button } from '@/components/ui/Button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/Card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/Table';
 import { ProjectFormDialog } from '@/features/projects/ProjectFormDialog';
+import { AutonomousRCAPanel } from '@/features/projects/AutonomousRCAPanel';
+import { GitHubRepositoriesPanel } from '@/features/projects/GitHubRepositoriesPanel';
+import { RemediationPanel } from '@/features/projects/RemediationPanel';
+import { LogPerfPanel } from '@/features/projects/LogPerfPanel';
+import { MonitoringPanel } from '@/features/projects/MonitoringPanel';
 import { ProjectIngestionPanel } from '@/features/projects/ProjectIngestionPanel';
+import { WebsitesPanel } from '@/features/projects/WebsitesPanel';
 import { WorkspaceFormDialog } from '@/features/projects/WorkspaceFormDialog';
 import { TaskFormDialog } from '@/features/tasks/TaskFormDialog';
 import { PriorityBadge, StatusBadge } from '@/features/tasks/TaskStatusBadge';
@@ -214,6 +220,24 @@ export function ProjectDetailPage() {
           )}
         </CardContent>
       </Card>
+
+      {/* GitHub Repository Connection & RAG Ingestion (Phase 13.1) */}
+      <GitHubRepositoriesPanel projectId={project.id} />
+
+      {/* Website URL Analysis & Application Discovery (Phase 13.2) */}
+      <WebsitesPanel projectId={project.id} />
+
+      {/* Continuous Monitoring & Observability (Phase 13.3) */}
+      <MonitoringPanel projectId={project.id} />
+
+      {/* Log Intelligence & Performance Testing (Phase 13.4) */}
+      <LogPerfPanel projectId={project.id} />
+
+      {/* Autonomous Root-Cause Analysis (Phase 13.5) */}
+      <AutonomousRCAPanel projectId={project.id} />
+
+      {/* Autonomous Code Remediation & Self-Healing (Phase 13.6) */}
+      <RemediationPanel projectId={project.id} />
 
       {/* Project Ingestion Foundation */}
       <ProjectIngestionPanel

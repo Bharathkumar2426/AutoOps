@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import {
   Activity,
+  BarChart3,
   CheckSquare,
   ChevronRight,
   Cpu,
@@ -40,6 +41,7 @@ const NAV_ITEMS: NavItem[] = [
   { to: '/investigations', label: 'Investigations', icon: Activity },
   { to: '/reports', label: 'Reports', icon: FileSearch },
   { to: '/approvals', label: 'Approvals', icon: CheckSquare },
+  { to: '/evaluations', label: 'Evaluations', icon: BarChart3 },
   { to: '/audit', label: 'Audit Trail', icon: History },
   { to: '/settings', label: 'Settings', icon: Settings },
 ];
@@ -52,6 +54,7 @@ const ROUTE_TITLES: Record<string, string> = {
   '/investigations': 'Investigations',
   '/reports': 'Investigation Reports',
   '/approvals': 'Approval Center',
+  '/evaluations': 'AI & Agent Evaluations',
   '/audit': 'Audit Trail',
   '/settings': 'Settings',
 };
@@ -71,7 +74,9 @@ export function AppShellLayout() {
         ? 'Investigation Report'
         : location.pathname.startsWith('/approvals/')
           ? 'Approval Details'
-          : location.pathname.startsWith('/projects/')
+          : location.pathname.startsWith('/evaluations/')
+            ? 'Evaluation Report'
+            : location.pathname.startsWith('/projects/')
             ? 'Project Workspace'
             : location.pathname.startsWith('/tasks/')
               ? 'Engineering Task'

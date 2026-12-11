@@ -8,12 +8,14 @@ Provides:
 - ControlledToolExecutor: Enforces execution bounds, argument schemas, safety checks, and loop prevention.
 """
 
+from concurrent.futures import ThreadPoolExecutor, TimeoutError as FuturesTimeoutError
 from typing import Dict, Any, List, Optional
 from dataclasses import dataclass, field
 import enum
 import time
 import uuid
 
+from ..safety.redaction import redact_secrets
 from .base import (
     AgentTool,
     ToolNotFoundError,
@@ -92,10 +94,21 @@ class ControlledToolExecutor:
         self,
         registry: AgentToolRegistry,
         max_executions_per_run: int = 10,
+        default_timeout_seconds: Optional[float] = 30.0,
+        max_retries: int = 0,
+        backoff_base_seconds: float = 0.05,
     ) -> None:
         self.registry = registry
         self.max_executions_per_run = max_executions_per_run
+        self.default_timeout_seconds = default_timeout_seconds
+        self.max_retries = max(0, max_retries)
+        self.backoff_base_seconds = max(0.0, backoff_base_seconds)
         self.history: List[ToolExecutionResult] = []
+
+    @staticmethod
+    def is_transient_error(exc: Exception) -> bool:
+        """Classifies transient I/O/timeout errors vs. permanent validation/logic errors."""
+        return isinstance(exc, (TimeoutError, FuturesTimeoutError, ConnectionError, OSError))
 
     def reset(self) -> None:
         """Clears execution history for a new run."""
@@ -200,29 +213,48 @@ class ControlledToolExecutor:
             self.history.append(result)
             return result
 
-        # 5. Execute tool callable
-        try:
-            output = tool.func(**validated_args)
-            duration = time.perf_counter() - start_time
-            result = ToolExecutionResult(
-                tool_name=tool_name,
-                call_id=effective_call_id,
-                status=ToolExecutionStatus.SUCCESS,
-                arguments=validated_args,
-                result=output,
-                duration_seconds=duration,
-            )
-            self.history.append(result)
-            return result
-        except Exception as exc:
-            duration = time.perf_counter() - start_time
-            result = ToolExecutionResult(
-                tool_name=tool_name,
-                call_id=effective_call_id,
-                status=ToolExecutionStatus.ERROR,
-                arguments=validated_args,
-                error=f"Tool execution failed: {type(exc).__name__}: {str(exc)}",
-                duration_seconds=duration,
-            )
-            self.history.append(result)
-            return result
+        # 5. Execute tool callable with bounded timeout and transient-only retry
+        timeout_sec = self.default_timeout_seconds
+        last_exc: Optional[Exception] = None
+        for attempt in range(self.max_retries + 1):
+            try:
+                if timeout_sec is not None and timeout_sec > 0:
+                    with ThreadPoolExecutor(max_workers=1) as pool:
+                        fut = pool.submit(tool.func, **validated_args)
+                        output = fut.result(timeout=timeout_sec)
+                else:
+                    output = tool.func(**validated_args)
+                duration = time.perf_counter() - start_time
+                result = ToolExecutionResult(
+                    tool_name=tool_name,
+                    call_id=effective_call_id,
+                    status=ToolExecutionStatus.SUCCESS,
+                    arguments=validated_args,
+                    result=output,
+                    duration_seconds=duration,
+                )
+                self.history.append(result)
+                return result
+            except Exception as exc:
+                last_exc = exc
+                if attempt < self.max_retries and self.is_transient_error(exc):
+                    time.sleep(self.backoff_base_seconds * (2 ** attempt))
+                    continue
+                break
+
+        duration = time.perf_counter() - start_time
+        err_msg = (
+            f"Tool execution timed out after {timeout_sec}s"
+            if isinstance(last_exc, (TimeoutError, FuturesTimeoutError))
+            else f"Tool execution failed: {type(last_exc).__name__}: {redact_secrets(str(last_exc))}"
+        )
+        result = ToolExecutionResult(
+            tool_name=tool_name,
+            call_id=effective_call_id,
+            status=ToolExecutionStatus.ERROR,
+            arguments=validated_args,
+            error=err_msg,
+            duration_seconds=duration,
+        )
+        self.history.append(result)
+        return result

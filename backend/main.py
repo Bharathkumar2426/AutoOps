@@ -21,6 +21,8 @@ def run_server() -> None:
         port=settings.port,
         reload=settings.reload,
         log_level=settings.log_level.lower(),
+        proxy_headers=True,
+        forwarded_allow_ips=",".join(settings.trusted_proxy_hosts),
     )
 
 

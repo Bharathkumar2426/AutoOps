@@ -171,6 +171,72 @@ export function RootCauseAnalysisPanel({ report, parsed }: RootCauseAnalysisPane
           </CardContent>
         </Card>
       </div>
+
+      {parsed.autonomousRca ? (
+        <div className="grid gap-4 lg:grid-cols-2">
+          <Card>
+            <CardHeader>
+              <CardTitle className="text-sm">Ranked Root-Cause Hypotheses</CardTitle>
+              <CardDescription>{parsed.autonomousRca.correlation_note}</CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-2.5 text-xs">
+              {(parsed.autonomousRca.ranked_hypotheses ?? []).map((h) => (
+                <div key={h.hypothesis_id} className="space-y-1 rounded-md border border-border p-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="font-semibold text-foreground">{h.title}</span>
+                    <Badge variant={h.confidence >= 0.7 ? 'success' : 'warning'}>
+                      {Math.round(h.confidence * 100)}% · {h.classification}
+                    </Badge>
+                  </div>
+                  <p className="text-foreground-muted">{h.confidence_explanation}</p>
+                  {h.supporting_evidence.length > 0 ? (
+                    <div className="text-[11px] text-emerald-400">
+                      Supporting: {h.supporting_evidence.join(' | ')}
+                    </div>
+                  ) : null}
+                  {h.contradicting_evidence.length > 0 ? (
+                    <div className="text-[11px] text-amber-300">
+                      Contradicting: {h.contradicting_evidence.join(' | ')}
+                    </div>
+                  ) : null}
+                </div>
+              ))}
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader>
+              <CardTitle className="text-sm">Chronological Incident Timeline</CardTitle>
+              <CardDescription>
+                Ordered sequence of correlated logs, incidents, and test/run events.
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-2 text-xs">
+              {(parsed.autonomousRca.timeline ?? []).length === 0 ? (
+                <p className="text-foreground-muted">No timestamped failure or recovery events observed.</p>
+              ) : (
+                <div className="max-h-60 space-y-1.5 overflow-y-auto pr-1">
+                  {parsed.autonomousRca.timeline.map((ev, idx) => (
+                    <div key={idx} className="rounded border border-border/60 p-2">
+                      <div className="flex flex-wrap items-center justify-between gap-1 text-[11px] text-muted">
+                        <span className="font-mono">{ev.source}</span>
+                        <span>{new Date(ev.timestamp).toLocaleString()}</span>
+                      </div>
+                      <div className="mt-0.5 font-medium text-foreground">{ev.summary}</div>
+                      <div className="font-mono text-[10px] text-muted">{ev.reference}</div>
+                    </div>
+                  ))}
+                </div>
+              )}
+              {(parsed.autonomousRca.unresolved_questions ?? []).length > 0 ? (
+                <div className="rounded border border-amber-500/30 bg-amber-500/10 p-2 text-[11px] text-amber-300">
+                  Unresolved: {parsed.autonomousRca.unresolved_questions.join(' ')}
+                </div>
+              ) : null}
+            </CardContent>
+          </Card>
+        </div>
+      ) : null}
     </div>
   );
 }
